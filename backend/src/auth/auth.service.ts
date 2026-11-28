@@ -72,102 +72,102 @@ export class AuthService {
         };
     }
 
-    async refresh(refreshToken: string) {
-        let payload;
+        async refresh(refreshToken: string) {
+            let payload;
 
-        try {
-            payload = verifyRefreshToken(refreshToken);
-        } catch {
-            throw new AuthError("Invalid refresh token", 401);
-        }
+            try {
+                payload = verifyRefreshToken(refreshToken);
+            } catch {
+                throw new AuthError("Invalid refresh token", 401);
+            }
 
-        const tokenHash = hashRefreshToken(refreshToken);
+            const tokenHash = hashRefreshToken(refreshToken);
 
-        const storedToken = await db.orm.public.RefreshToken
-            .where({ TokenHash: tokenHash })
-            .first();
+            const storedToken = await db.orm.public.RefreshToken
+                .where({ TokenHash: tokenHash })
+                .first();
 
-        if (
-            !storedToken ||
-            storedToken.RevokedAt ||
-            new Date(storedToken.ExpiresAt).getTime() <= Date.now() ||
-            storedToken.UserID !== payload.userId
-        ) {
-            throw new AuthError("Invalid refresh token", 401);
-        }
+            if (
+                !storedToken ||
+                storedToken.RevokedAt ||
+                new Date(storedToken.ExpiresAt).getTime() <= Date.now() ||
+                storedToken.UserID !== payload.userId
+            ) {
+                throw new AuthError("Invalid refresh token", 401);
+            }
 
-        const user = await db.orm.public.User
-            .where({ ID: payload.userId })
-            .first();
+            const user = await db.orm.public.User
+                .where({ ID: payload.userId })
+                .first();
 
-        if (!user) {
-            throw new AuthError("User not found", 401);
-        }
+            if (!user) {
+                throw new AuthError("User not found", 401);
+            }
 
-        // Unieważnienie poprzedniego refresh tokena.
-        await db.orm.public.RefreshToken
-            .where({ ID: storedToken.ID })
-            .update({
-                RevokedAt: new Date()
-            });
-
-        const accessToken = generateAccessToken(user.ID);
-        const newRefreshToken = generateRefreshToken(user.ID);
-
-        const decoded = jwt.decode(newRefreshToken) as jwt.JwtPayload;
-
-        if (!decoded.exp) {
-            throw new Error("Refresh token expiration is missing");
-        }
-
-        await db.orm.public.RefreshToken.create({
-            TokenHash: hashRefreshToken(newRefreshToken),
-            UserID: user.ID,
-            ExpiresAt: new Date(decoded.exp * 1000)
-        });
-
-        return {
-            accessToken,
-            refreshToken: newRefreshToken
-        };
-    }
-
-    async logout(refreshToken?: string) {
-        if (!refreshToken) return;
-
-        const tokenHash = hashRefreshToken(refreshToken);
-
-        const storedToken = await db.orm.public.RefreshToken
-            .where({ TokenHash: tokenHash })
-            .first();
-
-        if (storedToken && !storedToken.RevokedAt) {
+            // Unieważnienie poprzedniego refresh tokena.
             await db.orm.public.RefreshToken
                 .where({ ID: storedToken.ID })
                 .update({
                     RevokedAt: new Date()
                 });
+
+            const accessToken = generateAccessToken(user.ID);
+            const newRefreshToken = generateRefreshToken(user.ID);
+
+            const decoded = jwt.decode(newRefreshToken) as jwt.JwtPayload;
+
+            if (!decoded.exp) {
+                throw new Error("Refresh token expiration is missing");
+            }
+
+            await db.orm.public.RefreshToken.create({
+                TokenHash: hashRefreshToken(newRefreshToken),
+                UserID: user.ID,
+                ExpiresAt: new Date(decoded.exp * 1000)
+            });
+
+            return {
+                accessToken,
+                refreshToken: newRefreshToken
+            };
+        }
+
+        async logout(refreshToken?: string) {
+            if (!refreshToken) return;
+
+            const tokenHash = hashRefreshToken(refreshToken);
+
+            const storedToken = await db.orm.public.RefreshToken
+                .where({ TokenHash: tokenHash })
+                .first();
+
+            if (storedToken && !storedToken.RevokedAt) {
+                await db.orm.public.RefreshToken
+                    .where({ ID: storedToken.ID })
+                    .update({
+                        RevokedAt: new Date()
+                    });
+            }
+        }
+
+        async me(userId: number) {
+            const user = await db.orm.public.User
+                .where({ ID: userId })
+                .first();
+
+            if (!user) {
+                throw new AuthError("User not found", 404);
+            }
+
+            return {
+                id: user.ID,
+                login: user.Login,
+                firstName: user.FirstName,
+                lastName: user.LastName,
+                createdAt: user.CreatedAt
+            };
         }
     }
-
-    async me(userId: number) {
-        const user = await db.orm.public.User
-            .where({ ID: userId })
-            .first();
-
-        if (!user) {
-            throw new AuthError("User not found", 404);
-        }
-
-        return {
-            id: user.ID,
-            login: user.Login,
-            firstName: user.FirstName,
-            lastName: user.LastName,
-            createdAt: user.CreatedAt
-        };
-    }
-}
 
 export class AuthError extends Error {
     constructor(

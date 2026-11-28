@@ -17,6 +17,17 @@ export class AuthController {
         try {
             const result = await this.authService.register(req.body);
 
+            const tokens = await this.authService.login({
+                login: req.body.login,
+                password: req.body.password
+            })
+
+            setAuthCookies(
+                res, 
+                tokens.accessToken,
+                tokens.refreshToken
+            )
+
             res.status(201).json({
                 message: "Registration successful",
                 userId: result.userId
