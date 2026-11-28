@@ -1,0 +1,13 @@
+// use prisma-8
+
+model User{
+    ID Int @id @default(autoincrement())
+    Login String @unique 
+    Password String
+    FirstName String
+    LastName String
+    CreatedAt DateTime @default(now())
+    UpdatedAt DateTime @default(now())
+
+    RefreshTokens RefreshToken[]
+}

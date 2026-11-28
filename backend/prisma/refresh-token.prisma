@@ -1,0 +1,12 @@
+// use prisma-8
+
+model RefreshToken{
+    ID        Int      @id @default(autoincrement())
+    TokenHash String   @unique
+    UserID    Int
+    ExpiresAt DateTime
+    CreatedAt DateTime @default(now())
+    RevokedAt DateTime?
+
+    User User @relation(fields: [UserID], references: [ID], onDelete: Cascade)
+}
