@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  --color-primary: #6689B5;
+  --color-primary-hover: #587BA7;
+  --color-secondary: #79A995;
+  --color-accent: #79AEB2;
+  --color-accent-hover: #addadd;
+
+  --color-background: #F4F7F6;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #EBF1EE;
+
+  --color-text: #34434A;
+  --color-text-secondary: #7B8988;
+
+  --color-border: #E1E9E6;
+
+  --color-success: #79A995;
+  --color-warning: #C6AA78;
+  --color-error: #C98282;
+
+  --radius: 12px;
+  --shadow: 2px 2px 6px -2px rgb(37, 36, 36, 0.4);
+
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #829DBD;
+    --color-primary-hover: #9BB1CC;
+    --color-secondary: #8BB9A5;
+    --color-accent: #8BB9BD;
+
+    --color-background: #192522;
+    --color-surface: #24332F;
+    --color-surface-secondary: #2B3B36;
+
+    --color-text: #DCE7E1;
+    --color-text-secondary: #9BAEA5;
+
+    --color-border: #354740;
+
+    --color-success: #8BB9A5;
+    --color-warning: #D1B889;
+    --color-error: #D39494;
+  }
+
+}
+body{
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+#root {
+  width: 1440px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+*{
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+input[type='text'], input[type='number'], input[type='password']{
+  border-radius: 6px;
+  outline: none;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 2px solid var(--color-primary);
+
+  font-size: 18px;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+button[type='submit']{
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0.5rem;
+  outline: none;
+
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+  border: 2px solid var(--color-primary);
+
+  cursor: pointer;
+
+  &:hover, &:focus{
+    background-color: var(--color-surface);
+    color: var(--color-text)
+  }
+}
