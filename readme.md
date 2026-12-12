@@ -4,11 +4,10 @@
   - npm i
   - docker compose up -d
   - npx prisma migration plan --from "@empty" **Przy pierwszym odpaleniu**
-  - node main.js
-- cd ../frontend
-  - npm i
   - npm run dev
-
+- cd ../mobile
+  npm i 
+  npx expo start --clear
 ## Git
 
 ### Nowe zadanie
@@ -31,11 +30,10 @@ git push -u origin feature/nazwa-zadania
 ## Biblioteki
 
 ### Frontend
-- `React` - UI
+- `Expo - React native` - UI
 - `TypeScript` - Typowanie
-- `Vite` - Dev server i bundler
 - `Sass` - Style SCSS
-- `React Router` - Routing
+- `Expo Router` - Routing
 - `Redux Toolkit` - Konfiguracja RTK Query
 - `RTK Query` - API, cache, fetching
 - `React Redux` - Provider i integracja
