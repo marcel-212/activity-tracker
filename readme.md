@@ -25,8 +25,7 @@
 - `reflect-metadata` - Metadane wykorzystywane przez dekoratory
 
 ### Aplikacja mobilna
-- `Flutter` - Framework do tworzenia aplikacji mobilnych
-- `Dart` - Język programowania
+- `React Native` - Framework do tworzenia aplikacji mobilnych
 
 ## Przedatne komendy
 - `npm i` - po pobraniu repo (instaluje paczki)
