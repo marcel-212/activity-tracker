@@ -1,4 +1,3 @@
-
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
@@ -9,14 +8,16 @@ export const authenticate = (
     res: Response,
     next: NextFunction
 ): void => {
-    const accessToken = req.cookies?.accessToken;
+    const authHeader = req.headers.authorization;
 
-    if (!accessToken) {
+    if (!authHeader?.startsWith("Bearer ")) {
         res.status(401).json({
             message: "Authentication required"
         });
         return;
     }
+
+    const accessToken = authHeader.slice(7);
 
     try {
         const payload = verifyAccessToken(accessToken);

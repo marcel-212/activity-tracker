@@ -1,8 +1,6 @@
-
 import type { Request, Response } from "express";
 
 import { AuthService, AuthError } from "./auth.service.js";
-import { setAuthCookies, clearAuthCookies } from "./auth.cookies.js";
 
 import type { LoginDto } from "./dto/login.dto.js";
 import type { RegisterDto } from "./dto/register.dto.js";
@@ -15,22 +13,20 @@ export class AuthController {
         res: Response
     ): Promise<void> => {
         try {
-            const result = await this.authService.register(req.body);
+            await this.authService.register(req.body);
 
             const tokens = await this.authService.login({
                 login: req.body.login,
                 password: req.body.password
-            })
+            });
 
-            setAuthCookies(
-                res, 
-                tokens.accessToken,
-                tokens.refreshToken
-            )
+            const user = await this.authService.me(tokens.userId);
 
             res.status(201).json({
                 message: "Registration successful",
-                userId: result.userId
+                user,
+                accessToken: tokens.accessToken,
+                refreshToken: tokens.refreshToken
             });
         } catch (error) {
             this.handleError(error, res, "Registration failed");
@@ -42,17 +38,14 @@ export class AuthController {
         res: Response
     ): Promise<void> => {
         try {
-            const result = await this.authService.login(req.body);
-
-            setAuthCookies(
-                res,
-                result.accessToken,
-                result.refreshToken
-            );
+            const tokens = await this.authService.login(req.body);
+            const user = await this.authService.me(tokens.userId);
 
             res.status(200).json({
                 message: "Login successful",
-                userId: result.userId
+                user,
+                accessToken: tokens.accessToken,
+                refreshToken: tokens.refreshToken
             });
         } catch (error) {
             this.handleError(error, res, "Login failed");
@@ -60,11 +53,11 @@ export class AuthController {
     };
 
     refresh = async (
-        req: Request,
+        req: Request<{}, {}, { refreshToken?: string }>,
         res: Response
     ): Promise<void> => {
         try {
-            const refreshToken = req.cookies?.refreshToken;
+            const { refreshToken } = req.body;
 
             if (!refreshToken) {
                 res.status(401).json({
@@ -75,29 +68,22 @@ export class AuthController {
 
             const result = await this.authService.refresh(refreshToken);
 
-            setAuthCookies(
-                res,
-                result.accessToken,
-                result.refreshToken
-            );
-
             res.status(200).json({
-                message: "Token refreshed"
+                message: "Token refreshed",
+                accessToken: result.accessToken,
+                refreshToken: result.refreshToken
             });
         } catch (error) {
-            clearAuthCookies(res);
             this.handleError(error, res, "Token refresh failed");
         }
     };
 
     logout = async (
-        req: Request,
+        req: Request<{}, {}, { refreshToken?: string }>,
         res: Response
     ): Promise<void> => {
         try {
-            await this.authService.logout(req.cookies?.refreshToken);
-
-            clearAuthCookies(res);
+            await this.authService.logout(req.body.refreshToken);
 
             res.status(200).json({
                 message: "Logout successful"
