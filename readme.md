@@ -16,7 +16,7 @@
 ```bash
 git checkout main
 git pull
-git checkout -b feature/nazwa-zadania
+git checkout -b nazwa
 ```
 
 ### Zapis i wysłanie zmian
