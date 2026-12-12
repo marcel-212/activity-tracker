@@ -9,6 +9,25 @@
   - npm i
   - npm run dev
 
+## Git
+
+### Nowe zadanie
+
+```bash
+git checkout main
+git pull
+git checkout -b feature/nazwa-zadania
+```
+
+### Zapis i wysłanie zmian
+
+```bash
+git status # sprawdź, co dodajesz
+git add .
+git commit -m "feat: opis zmiany"
+git push -u origin feature/nazwa-zadania
+```
+
 ## Biblioteki
 
 ### Frontend
