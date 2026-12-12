@@ -1,30 +1,180 @@
-## Uruchomienie
-- git clone https://github.com/marcel-212/activity-tracker.git / git pull
-- cd activity-trakcer/backend
-  - npm i
-  - docker compose up -d
-  - npx prisma migration plan --from "@empty" **Przy pierwszym odpaleniu**
-  - npm run dev
-- cd ../mobile
-  npm i 
-  npx expo start --clear
-## Git
+# Activity Tracker
 
-### Nowe zadanie
+## Uruchomienie projektu
+
+### 1. Pobranie repozytorium
+
+Pierwsze pobranie projektu:
+
+```bash
+git clone https://github.com/marcel-212/activity-tracker.git
+cd activity-tracker
+```
+
+Aktualizacja istniejącego repozytorium:
+
+```bash
+git pull
+```
+
+### 2. Uruchomienie backendu
+
+Przejdź do katalogu backendu i zainstaluj zależności:
+
+```bash
+cd backend
+npm install
+```
+
+Uruchom bazę danych PostgreSQL przez Docker:
+
+```bash
+docker compose up -d
+```
+
+Przy pierwszym uruchomieniu projektu wykonaj inicjalną migrację bazy danych:
+
+```bash
+npx prisma migration plan --from "@empty"
+```
+
+Jeżeli trzeba, gdy są nowe migracje
+```bash
+npx prisma db migrate
+```
+
+Następnie uruchom backend:
+
+```bash
+npm run dev
+```
+
+Backend powinien być dostępny pod adresem `http://localhost:3000`.
+
+### 3. Uruchomienie aplikacji mobilnej
+
+Otwórz drugi terminal i przejdź do katalogu `mobile`:
+
+```bash
+cd mobile
+npm install
+```
+
+Uruchom Expo:
+
+```bash
+npx expo start --clear
+```
+
+## Testowanie aplikacji przez Expo Go
+
+Aplikację można testować na telefonie bez konieczności budowania osobnego pliku APK.
+
+1. Zainstaluj **Expo Go** na telefonie:
+   - Android – Google Play.
+   - iOS – App Store.
+2. Upewnij się, że komputer i telefon są podłączone do tej samej sieci Wi-Fi.
+3. Uruchom backend na komputerze.
+4. Uruchom aplikację poleceniem `npx expo start`.
+5. Zeskanuj kod QR wyświetlony w terminalu lub przeglądarce:
+   - Android – przez aplikację Expo Go.
+   - iOS – przez aparat telefonu.
+6. Ewentualnie można testować na desktopie na podanym adresie lokalnym (obsłużyłem taki przypadek w token.ts, żeby korzysał z localStorage na web zamiast secureStorage, jeżeli dodawane jest coś innego co korzysta ze storage to trzeba w tych dwóch przypadkach też ogarnąć żeby działało na web/tel)
+
+### Konfiguracja adresu backendu na telefonie
+
+na telefonie `localhost` oznacza sam telefon, a nie komputer, na którym działa backend.
+Dlatego w pliku `mobile/.env` należy ustawić lokalny adres IP komputera, np.:
+
+```env
+EXPO_PUBLIC_API_URL=http://192.168.1.100:3000
+```
+
+Adres IP komputera można sprawdzić poleceniem:
+
+```bash
+ipconfig
+```
+
+Po zmianie pliku `.env` zrestartuj Expo:
+
+```bash
+npx expo start --clear
+```
+
+Jeżeli telefon nie może połączyć się z backendem, sprawdź zaporę systemu Windows i upewnij się, że port `3000` jest dostępny w sieci lokalnej.
+
+## Git – praca z branchami
+
+### 1. Rozpoczęcie nowego zadania
+
+Przed rozpoczęciem pracy zaktualizuj główny branch:
 
 ```bash
 git checkout main
-git pull
-git checkout -b nazwa
+git pull origin main
 ```
 
-### Zapis i wysłanie zmian
+Utwórz nowy branch dla zadania:
 
 ```bash
-git status # sprawdź, co dodajesz
+git checkout -b feature/nazwa-zadania
+```
+
+Przykładowe nazwy branchy:
+
+- `feature/user-profile`
+- `feature/gps-tracking`
+- `feature/login-validation`
+- `fix/auth-error`
+
+### 2. Zapisywanie i wysyłanie zmian
+
+Sprawdź zmodyfikowane pliki:
+
+```bash
+git status
+```
+
+Dodaj zmiany i utwórz commit:
+
+```bash
 git add .
 git commit -m "feat: opis zmiany"
+```
+
+Wyślij branch na GitHub:
+
+```bash
 git push -u origin feature/nazwa-zadania
+```
+
+### 3. Łączenie zmian z branchem main (merge)
+
+Po zakończeniu zadania i wysłaniu zmian na GitHub:
+
+1. Otwórz repozytorium na GitHubie.
+2. Utwórz Pull Request z brancha zadaniowego do `main`.
+3. Sprawdź zmiany i poczekaj na ich akceptację.
+4. Wykonaj merge Pull Requesta.
+
+### 4. Aktualizacja brancha zadaniowego
+
+Jeżeli podczas pracy na branchu pojawiły się nowe zmiany na `main`, możesz je pobrać:
+
+```bash
+git checkout main
+git pull origin main
+git checkout feature/nazwa-zadania
+git merge main
+```
+
+W przypadku konfliktów należy je rozwiązać, a następnie zatwierdzić i wysłać zmiany:
+
+```bash
+git add .
+git commit -m "fix: resolve merge conflicts"
+git push
 ```
 
 ## Biblioteki
