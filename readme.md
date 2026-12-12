@@ -1,3 +1,14 @@
+## Uruchomienie
+- git clone https://github.com/marcel-212/activity-tracker.git / git pull
+- cd activity-trakcer/backend
+  - npm i
+  - docker compose up -d
+  - npx prisma migration plan --from "@empty" **Przy pierwszym odpaleniu**
+  - node main.js
+- cd ../frontend
+  - npm i
+  - npm run dev
+
 ## Biblioteki
 
 ### Frontend
