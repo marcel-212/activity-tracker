@@ -12,7 +12,7 @@ export const authenticate = (
 
     if (!authHeader?.startsWith("Bearer ")) {
         res.status(401).json({
-            message: "Authentication required"
+            message: "Brak autoryzacji"
         });
         return;
     }
@@ -27,7 +27,7 @@ export const authenticate = (
             !Number.isInteger(payload.userId)
         ) {
             res.status(401).json({
-                message: "Invalid access token"
+                message: "Brak autoryzacji"
             });
             return;
         }
@@ -38,13 +38,13 @@ export const authenticate = (
     } catch (error) {
         if (error instanceof jwt.TokenExpiredError) {
             res.status(401).json({
-                message: "Access token expired"
+                message: "Sesja wygasła"
             });
             return;
         }
 
         res.status(401).json({
-            message: "Invalid access token"
+            message: "Brak autoryzacji"
         });
     }
 };

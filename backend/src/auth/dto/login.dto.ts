@@ -6,13 +6,13 @@ import {
 } from "class-validator";
 
 export class LoginDto {
-    @IsString({ message: "Login must be a string" })
-    @IsNotEmpty({ message: "Login is required" })
+    @IsString({ message: "Login musi być tekstem" })
+    @IsNotEmpty({ message: "Login jest wymagany" })
     login!: string;
 
-    @IsString({ message: "Password must be a string" })
-    @MinLength(8, { message: "Password must be at least 8 characters long" })
-    @MaxLength(72, { message: "Password cannot exceed 72 characters" })
-    @IsNotEmpty({ message: "Password is required" })
+    @IsString({ message: "Hasło musi być tekstem" })
+    @MinLength(8, { message: "Hasło musi mieć co najmniej 8 znaków" })
+    @MaxLength(72, { message: "Hasło nie może przekraczać 72 znaków" })
+    @IsNotEmpty({ message: "Hasło jest wymagane" })
     password!: string;
 }

@@ -10,16 +10,19 @@ import {
 
 import { useLoginMutation } from '../../api/endpoints/auth.api';
 import { useToastStore } from '../../zustand/toast.store';
-import { colors } from '@/theme/colors';
 import { typography } from '@/theme/typography';
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function LoginForm() {
     const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
     const [focusedInput, setFocusedInput] = useState<string | null>(null);
     const [hovered, setHovered] = useState(false);
+
+    const colors = useTheme();
+    const styles = createStyles(colors);
 
     const [loginUser, { isLoading }] = useLoginMutation();
 
@@ -31,7 +34,7 @@ export default function LoginForm() {
             useToastStore.getState().addToast('Zalogowano pomyślnie', 'success');
         } catch (error: any) {
             useToastStore.getState().addToast(
-                error?.data?.message ?? 'Błąd logowania',
+                error?.data?.errors.join('\n') ?? 'Błąd logowania',
                 'error'
             );
         }
@@ -95,59 +98,61 @@ export default function LoginForm() {
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        gap: spacing.md,
-    },
-    title: {
-        fontSize: typography.heading,
-        fontWeight: '700',
-        color: colors.text,
-    },
-    subtitle: {
-        fontSize: typography.body,
-        color: colors.textSecondary,
-        marginBottom: spacing.sm,
-    },
-    input: {
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: radius.md,
-        padding: spacing.md,
-        fontSize: typography.body,
-        color: colors.text,
-        backgroundColor: colors.white,
-        minHeight: 54,
-    },
-    inputFocused: {
-        borderColor: colors.primary,
-        borderWidth: 2,
-    },
-    inputDisabled: {
-        opacity: 0.6,
-    },
-    button: {
-        backgroundColor: colors.primary,
-        padding: spacing.md,
-        borderRadius: radius.md,
-        alignItems: 'center',
-        minHeight: 54,
-        justifyContent: 'center',
-        marginTop: spacing.sm,
-    },
-    buttonHover: {
-        backgroundColor: colors.primaryDark,
-    },
-    buttonActive: {
-        opacity: 0.85,
-        transform: [{ scale: 0.98 }],
-    },
-    buttonDisabled: {
-        opacity: 0.5,
-    },
-    buttonText: {
-        color: colors.white,
-        fontSize: typography.body,
-        fontWeight: '700',
-    },
-});
+const createStyles = (colors: ReturnType<typeof useTheme>) => {
+    return StyleSheet.create({
+        container: {
+            gap: spacing.md,
+        },
+        title: {
+            fontSize: typography.heading,
+            fontWeight: '700',
+            color: colors.text,
+        },
+        subtitle: {
+            fontSize: typography.body,
+            color: colors.textSecondary,
+            marginBottom: spacing.sm,
+        },
+        input: {
+            borderWidth: 1,
+            borderColor: colors.border,
+            borderRadius: radius.md,
+            padding: spacing.md,
+            fontSize: typography.body,
+            color: colors.text,
+            backgroundColor: colors.surfaceAlt,
+            minHeight: 54,
+        },
+        inputFocused: {
+            borderColor: colors.primary,
+            borderWidth: 2,
+        },
+        inputDisabled: {
+            opacity: 0.6,
+        },
+        button: {
+            backgroundColor: colors.primary,
+            padding: spacing.md,
+            borderRadius: radius.md,
+            alignItems: 'center',
+            minHeight: 54,
+            justifyContent: 'center',
+            marginTop: spacing.sm,
+        },
+        buttonHover: {
+            backgroundColor: colors.primaryDark,
+        },
+        buttonActive: {
+            opacity: 0.85,
+            transform: [{ scale: 0.98 }],
+        },
+        buttonDisabled: {
+            opacity: 0.5,
+        },
+        buttonText: {
+            color: colors.white,
+            fontSize: typography.body,
+            fontWeight: '700',
+        },
+    }
+)};

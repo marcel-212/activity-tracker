@@ -9,9 +9,20 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 //config
+const allowedOrigins = (process.env.FRONTEND_URL ?? '')
+    .split(',')
+    .map((origin) => origin.trim());
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL
-}))
+    origin: (origin, callback) => {
+        // Expo Go (aplikacja natywna) nie wysyła Origin.
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('CORS: Origin not allowed'));
+        }
+    },
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

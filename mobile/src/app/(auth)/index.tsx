@@ -13,14 +13,17 @@ import {
 import LoginForm from './LoginForm';
 import RegisterForm from './RegisterForm';
 
-import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';
 import { typography } from '@/theme/typography';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function AuthScreen() {
-    const [isActiveLogin, setIsActiveLogin] = useState(false);
+    const [isActiveLogin, setIsActiveLogin] = useState(true);
+    const colors = useTheme();
 
+    const styles = createStyles(colors);
+    
     return (
         <KeyboardAvoidingView
             style={styles.container}
@@ -70,76 +73,76 @@ export default function AuthScreen() {
         </KeyboardAvoidingView>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: colors.background,
-    },
-    scrollContent: {
-        flexGrow: 1,
-        justifyContent: 'center',
-        padding: spacing.lg,
-    },
-    box: {
-        width: '100%',
-        maxWidth: 440,
-        alignSelf: 'center',
-        gap: spacing.lg,
-    },
-    logoContainer: {
-        width: 76,
-        height: 76,
-        borderRadius: radius.xl,
-        backgroundColor: colors.surface,
-        alignItems: 'center',
-        justifyContent: 'center',
-        alignSelf: 'center',
-    },
-    logo: {
-        fontSize: 38,
-    },
-    header: {
-        alignItems: 'center',
-        gap: spacing.xs,
-    },
-    appName: {
-        fontSize: typography.heading,
-        fontWeight: '700',
-        color: colors.text,
-    },
-    headerSubtitle: {
-        fontSize: typography.body,
-        color: colors.textSecondary,
-    },
-    formCard: {
-        backgroundColor: colors.white,
-        padding: spacing.lg,
-        borderRadius: radius.xl,
-        gap: spacing.lg,
-        borderWidth: 1,
-        borderColor: colors.border,
-    },
-    footer: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: spacing.xs,
-    },
-    footerText: {
-        fontSize: typography.small,
-        color: colors.textSecondary,
-    },
-    switchButton: {
-        paddingVertical: spacing.xs,
-    },
-    switchButtonPressed: {
-        opacity: 0.6,
-    },
-    switchText: {
-        fontSize: typography.small,
-        fontWeight: '700',
-        color: colors.primary,
-    },
-});
+function createStyles(colors: ReturnType<typeof useTheme>) {
+    return StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: colors.background,
+        },
+        scrollContent: {
+            flexGrow: 1,
+            justifyContent: 'center',
+            padding: spacing.lg,
+        },
+        box: {
+            width: '100%',
+            maxWidth: 440,
+            alignSelf: 'center',
+            gap: spacing.lg,
+        },
+        logoContainer: {
+            width: 76,
+            height: 76,
+            borderRadius: radius.xl,
+            backgroundColor: colors.surface,
+            alignItems: 'center',
+            justifyContent: 'center',
+            alignSelf: 'center',
+        },
+        logo: {
+            fontSize: 38,
+        },
+        header: {
+            alignItems: 'center',
+            gap: spacing.xs,
+        },
+        appName: {
+            fontSize: typography.heading,
+            fontWeight: '700',
+            color: colors.text,
+        },
+        headerSubtitle: {
+            fontSize: typography.body,
+            color: colors.textSecondary,
+        },
+        formCard: {
+            backgroundColor: colors.surface,
+            padding: spacing.lg,
+            borderRadius: radius.xl,
+            gap: spacing.lg,
+            borderWidth: 1,
+            borderColor: colors.border,
+        },
+        footer: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: spacing.xs,
+        },
+        footerText: {
+            fontSize: typography.small,
+            color: colors.textSecondary,
+        },
+        switchButton: {
+            paddingVertical: spacing.xs,
+        },
+        switchButtonPressed: {
+            opacity: 0.6,
+        },
+        switchText: {
+            fontSize: typography.small,
+            fontWeight: '700',
+            color: colors.primary,
+        },
+})};

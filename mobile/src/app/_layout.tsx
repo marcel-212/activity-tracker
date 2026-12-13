@@ -27,7 +27,7 @@ function NavigationGuard() {
     }
 
     return (
-        <Stack screenOptions={{ headerShown: false }}>
+        <Stack screenOptions={{ headerShown: false, animation: 'none'}}>
             <Stack.Screen name="(auth)" />
             <Stack.Screen name="(app)" />
         </Stack>

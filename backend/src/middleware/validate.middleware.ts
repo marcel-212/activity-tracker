@@ -18,11 +18,10 @@ export const validateDto = (DtoClass: new () => object) => {
 
         if (errors.length > 0) {
             res.status(400).json({
-                message: "Validation failed",
-                errors: errors.map(error => ({
-                    property: error.property,
-                    constraints: error.constraints
-                }))
+                message: "Błąd walidacji",
+                errors: errors.flatMap(error =>
+                    Object.values(error.constraints ?? {})
+                )
             });
             return;
         }

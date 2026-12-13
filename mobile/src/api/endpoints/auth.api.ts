@@ -5,10 +5,10 @@ import type {
     LoginDto,
     RegisterDto,
     User
-} from '../../modules/auth/auth.types';
+} from '@/modules/auth/auth.types';
 
-import { useAuthStore } from '../../zustand/auth.store';
-import { saveTokens, clearTokens, getRefreshToken } from '../../utils/token';
+import { useAuthStore } from '@/zustand/auth.store';
+import { saveTokens, clearTokens, getRefreshToken } from '@/utils/token';
 
 export const authApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
@@ -87,12 +87,12 @@ export const authApi = baseApi.injectEndpoints({
             }
         }),
 
-        logout: builder.mutation<void, void>({
+        logout: builder.mutation<null, void>({
             async queryFn(_arg, _api, _extraOptions, baseQuery) {
                 const refreshToken = await getRefreshToken();
 
                 if (!refreshToken) {
-                    return { data: undefined };
+                    return { data: null };
                 }
 
                 const result = await baseQuery({
@@ -105,7 +105,7 @@ export const authApi = baseApi.injectEndpoints({
                     return { error: result.error };
                 }
 
-                return { data: undefined };
+                return { data: null };
             },
 
             async onQueryStarted(_, { queryFulfilled, dispatch }) {

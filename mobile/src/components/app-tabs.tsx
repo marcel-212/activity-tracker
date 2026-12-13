@@ -1,32 +1,78 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
+import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
-import { Colors } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
+    const colors = useTheme();
+    const insets = useSafeAreaInsets();
 
-  return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
+    return (
+        <Tabs
+            screenOptions={{
+                headerShown: false,
+                tabBarActiveTintColor: colors.primary,
+                tabBarInactiveTintColor: colors.textSecondary,
+                tabBarStyle: {
+                    position: 'absolute',
+                    bottom: insets.bottom,
+                    left: 0,
+                    right: 0,
+                    width: '100%',
+                    backgroundColor: colors.background,
+                    borderTopColor: colors.border,
+                    height: 70,
+                    paddingTop: 7,
+                    paddingBottom: 8
+                },
+                tabBarItemStyle: {
+                    flex: 1,
+                },
+                tabBarLabelStyle: {
+                    fontSize: 12,
+                },
+            }}
+        >
+            <Tabs.Screen
+                name="index"
+                options={{
+                    title: 'Start',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="home-outline" size={size} color={String(color ?? colors.textSecondary)} />
+                    ),
+                }}
+            />
 
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-    </NativeTabs>
-  );
+            <Tabs.Screen
+                name="plans"
+                options={{
+                    title: 'Plany',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="calendar-outline" size={size} color={String(color ?? colors.textSecondary)} />
+                    ),
+                }}
+            />
+
+            <Tabs.Screen
+                name="history"
+                options={{
+                    title: 'Historia',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="time-outline" size={size} color={String(color ?? colors.textSecondary)} />
+                    ),
+                }}
+            />
+
+            <Tabs.Screen
+                name="account"
+                options={{
+                    title: 'Konto',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="person-outline" size={size} color={String(color ?? colors.textSecondary)} />
+                    ),
+                }}
+            />
+        </Tabs>
+    );
 }
