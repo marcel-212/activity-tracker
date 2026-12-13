@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from 'react';
 import {
     View,
@@ -8,14 +9,21 @@ import {
 } from 'react-native';
 
 import { useToastStore, ToastType } from '@/zustand/toast.store';
+import { colors } from '@/theme/colors';
+import { spacing } from '@/theme/spacing';
+import { radius } from '@/theme/radius';
+import { typography } from '@/theme/typography';
 
-const COLORS: Record<ToastType, string> = {
-    success: '#16a34a',
-    error: '#dc2626',
-    info: '#2563eb',
+const STATUS_COLORS: Record<ToastType, string> = {
+    success: '#5E9F8B',
+    error: '#C77F83',
+    info: colors.primary,
 };
 
-function ToastItem({ toast, onDismiss }: {
+function ToastItem({
+    toast,
+    onDismiss,
+}: {
     toast: {
         id: number;
         message: string;
@@ -27,7 +35,7 @@ function ToastItem({ toast, onDismiss }: {
 }) {
     const progress = useRef(new Animated.Value(1)).current;
     const opacity = useRef(new Animated.Value(0)).current;
-    const translateY = useRef(new Animated.Value(-15)).current;
+    const translateY = useRef(new Animated.Value(20)).current;
 
     useEffect(() => {
         Animated.parallel([
@@ -36,9 +44,10 @@ function ToastItem({ toast, onDismiss }: {
                 duration: 250,
                 useNativeDriver: true,
             }),
-            Animated.timing(translateY, {
+            Animated.spring(translateY, {
                 toValue: 0,
-                duration: 250,
+                tension: 65,
+                friction: 9,
                 useNativeDriver: true,
             }),
             Animated.timing(progress, {
@@ -58,17 +67,19 @@ function ToastItem({ toast, onDismiss }: {
             Animated.parallel([
                 Animated.timing(opacity, {
                     toValue: 0,
-                    duration: 250,
+                    duration: 200,
                     useNativeDriver: true,
                 }),
                 Animated.timing(translateY, {
-                    toValue: -15,
-                    duration: 250,
+                    toValue: 15,
+                    duration: 200,
                     useNativeDriver: true,
                 }),
             ]).start();
         }
     }, [toast.isExiting]);
+
+    const statusColor = STATUS_COLORS[toast.type];
 
     return (
         <Animated.View
@@ -77,11 +88,13 @@ function ToastItem({ toast, onDismiss }: {
                 {
                     opacity,
                     transform: [{ translateY }],
-                    borderLeftColor: COLORS[toast.type],
                 },
             ]}
         >
+            <View style={[styles.indicator, { backgroundColor: statusColor }]} />
+
             <View style={styles.content}>
+                <View style={[styles.statusDot, { backgroundColor: statusColor }]} />
                 <Text style={styles.message}>{toast.message}</Text>
 
                 <Pressable onPress={onDismiss} hitSlop={10}>
@@ -94,7 +107,7 @@ function ToastItem({ toast, onDismiss }: {
                     style={[
                         styles.progressBar,
                         {
-                            backgroundColor: COLORS[toast.type],
+                            backgroundColor: statusColor,
                             width: progress.interpolate({
                                 inputRange: [0, 1],
                                 outputRange: ['0%', '100%'],
@@ -127,45 +140,54 @@ export default function ToastProvider() {
 const styles = StyleSheet.create({
     container: {
         position: 'absolute',
-        top: 55,
-        left: 16,
-        right: 16,
+        bottom: 60,
+        left: spacing.md,
+        right: spacing.md,
         zIndex: 9999,
-        gap: 10,
+        gap: spacing.sm,
     },
     toast: {
-        backgroundColor: '#fff',
-        borderRadius: 12,
-        borderLeftWidth: 4,
+        backgroundColor: colors.white,
+        borderRadius: radius.md,
         overflow: 'hidden',
-        elevation: 5,
-        shadowColor: '#000',
-        shadowOpacity: 0.12,
-        shadowRadius: 8,
+        elevation: 4,
+        shadowColor: colors.text,
+        shadowOpacity: 0.1,
+        shadowRadius: 10,
         shadowOffset: { width: 0, height: 3 },
     },
+    indicator: {
+        height: 3,
+        width: '100%',
+    },
     content: {
-        minHeight: 54,
-        paddingHorizontal: 14,
-        paddingVertical: 12,
+        minHeight: 58,
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.sm,
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 12,
+        gap: spacing.sm,
+    },
+    statusDot: {
+        width: 9,
+        height: 9,
+        borderRadius: radius.full,
     },
     message: {
         flex: 1,
-        color: '#1f2937',
-        fontSize: 14,
+        color: colors.text,
+        fontSize: typography.body,
+        fontWeight: '500',
     },
     close: {
-        color: '#6b7280',
+        color: colors.textSecondary,
         fontSize: 24,
         lineHeight: 26,
+        paddingLeft: spacing.xs,
     },
     progressBackground: {
-        height: 3,
-        backgroundColor: '#e5e7eb',
+        height: 2,
+        backgroundColor: colors.surface,
     },
     progressBar: {
         height: '100%',

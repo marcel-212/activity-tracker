@@ -1,11 +1,25 @@
+
 import { useState } from 'react';
-import { View, TextInput, Pressable, Text, StyleSheet } from 'react-native';
+import {
+    View,
+    TextInput,
+    Pressable,
+    Text,
+    StyleSheet,
+} from 'react-native';
+
 import { useLoginMutation } from '../../api/endpoints/auth.api';
 import { useToastStore } from '../../zustand/toast.store';
+import { colors } from '@/theme/colors';
+import { typography } from '@/theme/typography';
+import { spacing } from '@/theme/spacing';
+import { radius } from '@/theme/radius';
 
 export default function LoginForm() {
     const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
+    const [focusedInput, setFocusedInput] = useState<string | null>(null);
+    const [hovered, setHovered] = useState(false);
 
     const [loginUser, { isLoading }] = useLoginMutation();
 
@@ -25,29 +39,56 @@ export default function LoginForm() {
 
     return (
         <View style={styles.container}>
+            <Text style={styles.title}>Witaj ponownie</Text>
+            <Text style={styles.subtitle}>Zaloguj się na swoje konto</Text>
+
             <TextInput
                 placeholder="Login"
+                placeholderTextColor={colors.textSecondary}
                 value={login}
                 onChangeText={setLogin}
                 autoCapitalize="none"
-                style={styles.input}
+                editable={!isLoading}
+                onFocus={() => setFocusedInput('login')}
+                onBlur={() => setFocusedInput(null)}
+                style={[
+                    styles.input,
+                    focusedInput === 'login' && styles.inputFocused,
+                    isLoading && styles.inputDisabled,
+                ]}
             />
 
             <TextInput
                 placeholder="Hasło"
+                placeholderTextColor={colors.textSecondary}
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry
-                style={styles.input}
+                editable={!isLoading}
+                onFocus={() => setFocusedInput('password')}
+                onBlur={() => setFocusedInput(null)}
+                style={[
+                    styles.input,
+                    focusedInput === 'password' && styles.inputFocused,
+                    isLoading && styles.inputDisabled,
+                ]}
             />
 
             <Pressable
                 onPress={handleSubmit}
-                disabled={isLoading}
-                style={styles.button}
+                disabled={isLoading || !login.trim() || !password}
+                onHoverIn={() => setHovered(true)}
+                onHoverOut={() => setHovered(false)}
+                style={({ pressed }) => [
+                    styles.button,
+                    hovered && styles.buttonHover,
+                    pressed && styles.buttonActive,
+                    (isLoading || !login.trim() || !password) &&
+                        styles.buttonDisabled,
+                ]}
             >
                 <Text style={styles.buttonText}>
-                    {isLoading ? 'Logowanie...' : 'Zaloguj'}
+                    {isLoading ? 'Logowanie...' : 'Zaloguj się'}
                 </Text>
             </Pressable>
         </View>
@@ -56,22 +97,57 @@ export default function LoginForm() {
 
 const styles = StyleSheet.create({
     container: {
-        gap: 12,
+        gap: spacing.md,
+    },
+    title: {
+        fontSize: typography.heading,
+        fontWeight: '700',
+        color: colors.text,
+    },
+    subtitle: {
+        fontSize: typography.body,
+        color: colors.textSecondary,
+        marginBottom: spacing.sm,
     },
     input: {
         borderWidth: 1,
-        borderColor: '#ccc',
-        borderRadius: 8,
-        padding: 12,
+        borderColor: colors.border,
+        borderRadius: radius.md,
+        padding: spacing.md,
+        fontSize: typography.body,
+        color: colors.text,
+        backgroundColor: colors.white,
+        minHeight: 54,
+    },
+    inputFocused: {
+        borderColor: colors.primary,
+        borderWidth: 2,
+    },
+    inputDisabled: {
+        opacity: 0.6,
     },
     button: {
-        backgroundColor: '#2563eb',
-        padding: 14,
-        borderRadius: 8,
+        backgroundColor: colors.primary,
+        padding: spacing.md,
+        borderRadius: radius.md,
         alignItems: 'center',
+        minHeight: 54,
+        justifyContent: 'center',
+        marginTop: spacing.sm,
+    },
+    buttonHover: {
+        backgroundColor: colors.primaryDark,
+    },
+    buttonActive: {
+        opacity: 0.85,
+        transform: [{ scale: 0.98 }],
+    },
+    buttonDisabled: {
+        opacity: 0.5,
     },
     buttonText: {
-        color: '#fff',
-        fontWeight: '600',
+        color: colors.white,
+        fontSize: typography.body,
+        fontWeight: '700',
     },
 });
