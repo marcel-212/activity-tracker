@@ -16,15 +16,15 @@ export default function AppTabs() {
                 tabBarInactiveTintColor: colors.textSecondary,
                 tabBarStyle: {
                     position: 'absolute',
-                    bottom: insets.bottom,
+                    bottom: 0,
                     left: 0,
                     right: 0,
                     width: '100%',
                     backgroundColor: colors.background,
                     borderTopColor: colors.border,
-                    height: 70,
+                    height: 70 + insets.bottom,
                     paddingTop: 7,
-                    paddingBottom: 8
+                    paddingBottom: insets.bottom + 8,
                 },
                 tabBarItemStyle: {
                     flex: 1,
@@ -45,11 +45,15 @@ export default function AppTabs() {
             />
 
             <Tabs.Screen
-                name="plans"
+                name="(activity)"
                 options={{
-                    title: 'Plany',
+                    title: 'Aktywność',
                     tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="calendar-outline" size={size} color={String(color ?? colors.textSecondary)} />
+                        <Ionicons
+                            name="walk-outline"
+                            size={size}
+                            color={String(color ?? colors.textSecondary)}
+                        />
                     ),
                 }}
             />
