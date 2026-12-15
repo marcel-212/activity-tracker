@@ -6,6 +6,8 @@ import { AuthInitializer } from '@/modules/auth/AuthInitializer';
 import { useAuthStore } from '../zustand/auth.store';
 import ToastProvider from '@/components/ToastProvider';
 
+import '@/tasks/location-task';
+
 function NavigationGuard() {
     const segments = useSegments();
 

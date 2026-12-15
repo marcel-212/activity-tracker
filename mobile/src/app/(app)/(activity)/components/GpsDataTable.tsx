@@ -4,14 +4,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';
 import { typography } from '@/theme/typography';
+import { GpsPoint } from '../constants';
 
-export interface GpsPoint {
-    id: number;
-    latitude: number;
-    longitude: number;
-    accuracy: number | null;
-    timestamp: string;
-}
 
 interface Props {
     points: GpsPoint[];
