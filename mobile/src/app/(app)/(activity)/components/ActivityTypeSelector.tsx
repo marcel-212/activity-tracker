@@ -1,7 +1,7 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { ACTIVITY_TYPES, type ActivityType } from '../constants';
+import { ACTIVITY_TYPES, type ActivityType } from '../utils/constants';
 import { useTheme } from '@/hooks/use-theme';
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';

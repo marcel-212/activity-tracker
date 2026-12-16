@@ -6,9 +6,12 @@ import { LOCATION_TASK_NAME } from '@/tasks/location-task';
 
 import ActivityTypeSelector from './components/ActivityTypeSelector';
 import ActivityControls from './components/ActivityControls';
-import { GpsPoint, type ActivityType } from './constants';
+import { GpsPoint, type ActivityType } from './utils/constants';
 import ViewContainer from '@/components/ViewContainer';
 import ActivityStats from './components/ActivityStats';
+import ActivitySaveModal from './components/ActivitySaveModal';
+
+import { calculateActivityStats } from './utils/calculateActivityStats';
 
 import {
     initializeDatabase,
@@ -19,7 +22,10 @@ import {
     getActiveActivityId,
     getActivityPoints,
     updateActivityStatus,
-    getActivity
+    getActivity,
+    getPendingActivity,
+    saveActivity,
+    discardActivity,
 } from '@/utils/database';
 import ActivityMap from './components/ActivityMap';
 
@@ -27,6 +33,15 @@ export default function ActivityScreen() {
     const [selectedType, setSelectedType] = useState<ActivityType>('running');
     const [isActive, setIsActive] = useState(false);
     const [isPaused, setIsPaused] = useState(false);
+    const [recordedType, setRecordedType] = useState<ActivityType | null>(null);
+
+    const [isSaveModalVisible, setIsSaveModalVisible] = useState(false);
+    const [pendingActivityId, setPendingActivityId] = useState<number | null>(null);
+
+    const [pendingStartTime, setPendingStartTime] = useState<string>('');
+    const [pendingEndTime, setPendingEndTime] = useState<string>('');
+
+    const [currentLocation, setCurrentLocation] = useState<Location.LocationObjectCoords | null>(null);
     const [points, setPoints] = useState<GpsPoint[]>([]);
 
     const [duration, setDuration] = useState(0);
@@ -77,6 +92,7 @@ export default function ActivityScreen() {
             return;
         }
 
+        setRecordedType(selectedType);
         await initializeDatabase();
 
         const activityId = await createActivity(selectedType);
@@ -150,8 +166,25 @@ export default function ActivityScreen() {
         stopTimer();
 
         if (activityIdRef.current !== null) {
-            await finishActivity(activityIdRef.current, finalDuration);
+            const finishedId = activityIdRef.current;
+
+            await finishActivity(finishedId, finalDuration);
             await clearActiveActivity();
+
+            const finishedActivity = await getActivity(finishedId);
+            const finishedPoints = await getActivityPoints(finishedId);
+
+            setPoints(finishedPoints);
+
+            if (finishedActivity) {
+                setPendingStartTime(finishedActivity.start_time);
+                setPendingEndTime(finishedActivity.end_time ?? new Date().toISOString());
+                setRecordedType(finishedActivity.type as ActivityType);
+            }
+
+            setPendingActivityId(finishedId);
+            setIsSaveModalVisible(true);
+
             activityIdRef.current = null;
         }
 
@@ -180,9 +213,47 @@ export default function ActivityScreen() {
         }
     };
 
+    const handleSaveActivity = async () => {
+        if (pendingActivityId === null) return;
+
+        await saveActivity(pendingActivityId);
+
+        setPendingActivityId(null);
+        setIsSaveModalVisible(false);
+    };
+
+    const handleDiscardActivity = async () => {
+        if (pendingActivityId === null) return;
+
+        await discardActivity(pendingActivityId);
+
+        setPendingActivityId(null);
+        setIsSaveModalVisible(false);
+        setPoints([]);
+        setDuration(0);
+        setRecordedType(null);
+    };
+
     useEffect(() => {
         const restoreActivity = async () => {
             await initializeDatabase();
+
+            //sprawdznie czy isnieje czekająca na zapis aktywność
+            // Sprawdzenie, czy istnieje aktywność oczekująca na zapis
+            const pendingActivity = await getPendingActivity();
+
+            if (pendingActivity) {
+                const pendingPoints = await getActivityPoints(pendingActivity.id);
+
+                setPoints(pendingPoints);
+                setDuration(pendingActivity.duration);
+                setRecordedType(pendingActivity.type as ActivityType);
+                setPendingStartTime(pendingActivity.start_time);
+                setPendingEndTime(pendingActivity.end_time ?? '');
+
+                setPendingActivityId(pendingActivity.id);
+                setIsSaveModalVisible(true);
+            }
 
             const activityId = await getActiveActivityId();
 
@@ -198,6 +269,7 @@ export default function ActivityScreen() {
 
             setPoints(savedPoints);
             setSelectedType(activity.type as ActivityType);
+            setRecordedType(activity.type as ActivityType);
 
             elapsedBeforeStartRef.current = activity.elapsed_seconds;
 
@@ -251,6 +323,51 @@ export default function ActivityScreen() {
     }, []);
 
     useEffect(() => {
+        let subscription: Location.LocationSubscription | null = null;
+        let mounted = true;
+
+        const trackCurrentLocation = async () => {
+            const { status } = await Location.requestForegroundPermissionsAsync();
+            if(status !== 'granted' || !mounted) return;
+
+            try{
+                const lastKnown = await Location.getLastKnownPositionAsync();
+                if(lastKnown && mounted) {
+                    setCurrentLocation(lastKnown.coords);
+                }
+
+                const current = await Location.getCurrentPositionAsync({
+                    accuracy: Location.Accuracy.High
+                });
+
+                if(mounted) {
+                    setCurrentLocation(current.coords);
+                }
+
+                subscription = await Location.watchPositionAsync(
+                    {
+                        accuracy: Location.Accuracy.High,
+                        timeInterval: 3000,
+                        distanceInterval: 5
+                    },
+                    location => {
+                        setCurrentLocation(location.coords)
+                    }
+                );
+            } catch (error) {
+                console.error('Błąd lokalizacji: ', error);
+            }
+        };
+
+        trackCurrentLocation();
+
+        return () => {
+            mounted = false;
+            subscription?.remove();
+        }
+    }, []);
+
+    useEffect(() => {
         return () => {
             isRunningRef.current = false;
 
@@ -260,6 +377,11 @@ export default function ActivityScreen() {
         };
     }, []);
 
+    const modalStats = calculateActivityStats(
+        points,
+        duration,
+        recordedType ?? selectedType
+    );
 
     return (
         <ViewContainer>
@@ -272,10 +394,13 @@ export default function ActivityScreen() {
             <ActivityStats 
                 points={points}
                 duration={duration}
-                activityType={selectedType}
+                activityType={recordedType ?? selectedType}
             />
 
-            <ActivityMap points={points}/>
+            <ActivityMap
+                points={points}
+                currentLocation={currentLocation}
+            />
 
             <ActivityControls
                 isActive={isActive}
@@ -284,6 +409,18 @@ export default function ActivityScreen() {
                 onPause={pauseActivity}
                 onResume={resumeActivity}
                 onStop={stopActivity}
+            />
+
+            <ActivitySaveModal
+                visible={isSaveModalVisible}
+                onSave={handleSaveActivity}
+                onDiscard={handleDiscardActivity}
+                startTime={pendingStartTime}
+                endTime={pendingEndTime}
+                duration={duration}
+                distance={modalStats.distance}
+                averageSpeed={modalStats.averageSpeed}
+                calories={modalStats.calories}
             />
         </ViewContainer>
     );

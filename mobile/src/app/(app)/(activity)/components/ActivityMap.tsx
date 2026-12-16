@@ -1,23 +1,25 @@
-import { useEffect, useRef } from 'react';
-import { StyleSheet } from 'react-native';
+
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, View, Pressable, Text, useColorScheme } from 'react-native';
 import WebView from 'react-native-webview';
+import * as Location from 'expo-location';
 
 import { useTheme } from '@/hooks/use-theme';
-import { GpsPoint } from '../constants';
-import { radius } from '@/theme/radius';
+import { GpsPoint } from '../utils/constants';
 
 interface Props {
     points: GpsPoint[];
+    currentLocation: Location.LocationObjectCoords | null;
 }
 
-export default function ActivityMap({ points }: Props) {
+export default function ActivityMap({ points, currentLocation }: Props) {
     const colors = useTheme();
-    const webViewRef = useRef<any>(null);//any bo MapView rzuca błąd typowania którego nie chce mi się dotykać :)
-    
-    const isDark = colors.background === '#17252D';
+    const colorScheme = useColorScheme();
+    const isDark = colorScheme === 'dark';
 
-    //mapa przez HTML bo MapLibre z którego chciałem skorzystać nie może być testowany na Expo GO, a nie chce mi się instalować tej apki na tel i budować
-    //leaflet w ten sposób przez przekazanie HTML'a się buduje
+    const webViewRef = useRef<any>(null);
+    const [mapReady, setMapReady] = useState(false);
+
     const html = `
         <!DOCTYPE html>
         <html>
@@ -32,14 +34,11 @@ export default function ActivityMap({ points }: Props) {
                     width: 100%;
                     height: 100%;
                     margin: 0;
-                    box-sizing: border-box;
                     background: ${colors.background};
                 }
 
                 .leaflet-container {
                     background: ${colors.background};
-                    border-radius: ${radius.md}px;
-                    border: ${colors.border} 1px solid;
                 }
 
                 .leaflet-tile {
@@ -72,7 +71,7 @@ export default function ActivityMap({ points }: Props) {
                     }
                 ).addTo(map);
 
-                let route = L.polyline([], {
+                const route = L.polyline([], {
                     color: '${colors.primary}',
                     weight: 5,
                     opacity: 1,
@@ -80,9 +79,10 @@ export default function ActivityMap({ points }: Props) {
                     lineJoin: 'round',
                 }).addTo(map);
 
-                let currentPosition = null;
+                let locationMarker = null;
+                let hasCenteredInitially = false;
 
-                function updateMap(data) {
+                window.updateMap = function(data) {
                     const points = data.points.map(point => [
                         point.latitude,
                         point.longitude
@@ -90,70 +90,119 @@ export default function ActivityMap({ points }: Props) {
 
                     route.setLatLngs(points);
 
-                    if (points.length > 0 && data.followRoute) {
-                        if (points.length === 1) {
-                            map.setView(points[0], 16);
+                    if (data.currentLocation) {
+                        const position = [
+                            data.currentLocation.latitude,
+                            data.currentLocation.longitude
+                        ];
+
+                        if (!locationMarker) {
+                            locationMarker = L.circleMarker(position, {
+                                radius: 8,
+                                color: '#FFFFFF',
+                                weight: 3,
+                                fillColor: '#2785E8',
+                                fillOpacity: 1,
+                            }).addTo(map);
                         } else {
-                            map.fitBounds(route.getBounds(), {
-                                padding: [30, 30]
+                            locationMarker.setLatLng(position);
+                        }
+
+                        if (!hasCenteredInitially) {
+                            map.setView(position, 18);
+                            hasCenteredInitially = true;
+                        } else {
+                            map.panTo(position, {
+                                animate: true,
+                                duration: 0.5,
                             });
                         }
+                    } else if (points.length > 0 && !hasCenteredInitially) {
+                        map.setView(points[0], 16);
+                        hasCenteredInitially = true;
                     }
+                };
 
-                    if (data.currentPosition && !points.length) {
-                        currentPosition = data.currentPosition;
-                        map.setView([
-                            currentPosition.latitude,
-                            currentPosition.longitude
-                        ], 16);
+                window.centerOnLocation = function() {
+                    if (locationMarker) {
+                        map.setView(locationMarker.getLatLng(), 16, {
+                            animate: true
+                        });
                     }
-                }
-
-                document.addEventListener('message', event => {
-                    updateMap(JSON.parse(event.data));
-                });
-
-                window.addEventListener('message', event => {
-                    updateMap(JSON.parse(event.data));
-                });
-
-                window.updateMap = updateMap;
-                window.mapReady = true;
+                };
             </script>
         </body>
         </html>
     `;
 
     useEffect(() => {
-        webViewRef.current?.postMessage(JSON.stringify({
+        if (!mapReady) return;
+
+        const data = JSON.stringify({
             points,
-            followRoute: false,
-        }));
-    }, [points]);
+            currentLocation,
+        });
+
+        webViewRef.current?.injectJavaScript(`
+            window.updateMap(${data});
+            true;
+        `);
+    }, [mapReady, points, currentLocation]);
+
+    const centerOnLocation = () => {
+        webViewRef.current?.injectJavaScript(`
+            window.centerOnLocation();
+            true;
+        `);
+    };
+
+    const styles = StyleSheet.create({
+        container: {
+            flex: 1,
+            minHeight: 250,
+            borderRadius: 12,
+            overflow: 'hidden',
+        },
+        map: {
+            flex: 1,
+        },
+        centerButton: {
+            position: 'absolute',
+            right: 12,
+            bottom: 12,
+            width: 44,
+            height: 44,
+            borderRadius: 22,
+            backgroundColor: colors.card,
+            justifyContent: 'center',
+            alignItems: 'center',
+            elevation: 4,
+        },
+        centerButtonText: {
+            color: colors.primary,
+            fontSize: 27,
+        },
+    });
 
     return (
-        <WebView
-            ref={webViewRef}
-            style={styles.map}
-            source={{ html }}
-            originWhitelist={['*']}
-            javaScriptEnabled
-            scrollEnabled={false}
-            onLoadEnd={() => {
-                webViewRef.current?.postMessage(JSON.stringify({
-                    points,
-                    followRoute: false,
-                }));
-            }}
-        />
+        <View style={styles.container}>
+            <WebView
+                ref={webViewRef}
+                style={styles.map}
+                source={{ html }}
+                originWhitelist={['*']}
+                javaScriptEnabled
+                scrollEnabled={false}
+                onLoadEnd={() => setMapReady(true)}
+            />
+
+            <Pressable
+                style={styles.centerButton}
+                onPress={centerOnLocation}
+                disabled={!currentLocation}
+            >
+                <Text style={styles.centerButtonText}>◎</Text>
+            </Pressable>
+        </View>
     );
 }
-
-const styles = StyleSheet.create({
-    map: {
-        flex: 1,
-        minHeight: 250,
-        borderRadius: 12,
-        overflow: 'hidden',
-    },
-});

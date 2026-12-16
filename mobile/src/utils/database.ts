@@ -19,7 +19,7 @@ export interface SavedActivity {
     duration: number;
     elapsed_seconds: number;
     distance: number;
-    status: 'active' | 'paused' | 'finished';
+    status: 'active' | 'paused' | 'pending' | 'finished';
     active_since: string | null;
 }
 
@@ -58,7 +58,7 @@ export async function initializeDatabase() {
 export async function createActivity(type: string): Promise<number> {
     const result = await database.runAsync(
         `INSERT INTO activities (type, start_time, status, active_since)
-        VALUES (?, ?, 'active', ?)`,
+         VALUES (?, ?, 'active', ?)`,
         type,
         new Date().toISOString(),
         new Date().toISOString()
@@ -69,7 +69,7 @@ export async function createActivity(type: string): Promise<number> {
 
 export async function updateActivityStatus(
     activityId: number,
-    status: 'active' | 'paused' | 'finished',
+    status: 'active' | 'paused' | 'pending' | 'finished',
     elapsedSeconds: number
 ) {
     await database.runAsync(
@@ -90,13 +90,47 @@ export async function updateActivityStatus(
 export async function finishActivity(id: number, duration: number) {
     await database.runAsync(
         `UPDATE activities
-         SET status = 'finished', end_time = ?, duration = ?,
-             elapsed_seconds = ?
+         SET status = 'pending',
+             end_time = ?,
+             duration = ?,
+             elapsed_seconds = ?,
+             active_since = NULL
          WHERE id = ?`,
         new Date().toISOString(),
         duration,
         duration,
         id
+    );
+}
+
+export async function saveActivity(id: number) {
+    await database.runAsync(
+        `UPDATE activities
+         SET status = 'finished'
+         WHERE id = ? AND status = 'pending'`,
+        id
+    );
+}
+
+export async function discardActivity(id: number) {
+    await database.runAsync(
+        'DELETE FROM gps_points WHERE activity_id = ?',
+        id
+    );
+
+    await database.runAsync(
+        'DELETE FROM activities WHERE id = ? AND status = ?',
+        id,
+        'pending'
+    );
+}
+
+export async function getPendingActivity(): Promise<SavedActivity | null> {
+    return database.getFirstAsync<SavedActivity>(
+        `SELECT * FROM activities
+         WHERE status = 'pending'
+         ORDER BY end_time DESC
+         LIMIT 1`
     );
 }
 
