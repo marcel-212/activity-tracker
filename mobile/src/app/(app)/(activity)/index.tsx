@@ -3,13 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, AppState } from 'react-native';
 import * as Location from 'expo-location';
 import { LOCATION_TASK_NAME } from '@/tasks/location-task';
+import { useCreateActivityMutation } from '@/api/endpoints/activity.api';
 
 import ActivityTypeSelector from './components/ActivityTypeSelector';
 import ActivityControls from './components/ActivityControls';
-import { GpsPoint, type ActivityType } from './utils/constants';
+import { GpsPoint} from './utils/types';
 import ViewContainer from '@/components/ViewContainer';
 import ActivityStats from './components/ActivityStats';
 import ActivitySaveModal from './components/ActivitySaveModal';
+import { ActivityType } from './utils/constants';
 
 import { calculateActivityStats } from './utils/calculateActivityStats';
 
@@ -28,6 +30,7 @@ import {
     discardActivity,
 } from '@/utils/database';
 import ActivityMap from './components/ActivityMap';
+import { useToastStore } from '@/zustand/toast.store';
 
 export default function ActivityScreen() {
     const [selectedType, setSelectedType] = useState<ActivityType>('running');
@@ -51,6 +54,8 @@ export default function ActivityScreen() {
     const isRunningRef = useRef(false);
     const activityIdRef = useRef<number | null>(null);
     const elapsedBeforeStartRef = useRef(0);
+
+    const [createActivityApi, { isLoading: isSaving }] = useCreateActivityMutation();
 
     const startGpsTracking = async () => {
         await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, {
@@ -216,10 +221,39 @@ export default function ActivityScreen() {
     const handleSaveActivity = async () => {
         if (pendingActivityId === null) return;
 
-        await saveActivity(pendingActivityId);
+        try {
+            const stats = calculateActivityStats(
+                points,
+                duration,
+                recordedType ?? selectedType
+            );
 
-        setPendingActivityId(null);
-        setIsSaveModalVisible(false);
+            await createActivityApi({
+                type: recordedType ?? selectedType,
+                startTime: pendingStartTime,
+                endTime: pendingEndTime,
+                duration,
+                distance: stats.distance,
+                averageSpeed: stats.averageSpeed,
+                calories: Math.round(stats.calories),
+            }).unwrap();
+
+            await saveActivity(pendingActivityId);
+
+            useToastStore.getState().addToast('Zapisano aktywność', 'success');
+
+            setPoints([]);
+            setDuration(0);
+            setRecordedType(null);
+            setCurrentLocation(null);
+            setPendingActivityId(null);
+            setIsSaveModalVisible(false);
+
+            setPendingActivityId(null);
+            setIsSaveModalVisible(false);
+        } catch (error: any) {
+            useToastStore.getState().addToast(error?.data?.message ?? 'Błąd zapisu', 'error');
+        }
     };
 
     const handleDiscardActivity = async () => {

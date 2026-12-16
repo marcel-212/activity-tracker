@@ -152,6 +152,7 @@ function createStyles(colors: ReturnType<typeof useTheme>) {
             left: spacing.md,
             right: spacing.md,
             zIndex: 9999,
+            elevation: 9999,
             gap: spacing.sm,
         },
         toast: {

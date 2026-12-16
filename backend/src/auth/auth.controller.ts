@@ -4,6 +4,7 @@ import { AuthService, AuthError } from "./auth.service.js";
 
 import type { LoginDto } from "./dto/login.dto.js";
 import type { RegisterDto } from "./dto/register.dto.js";
+import { handleError } from "../config/handle-error.js";
 
 export class AuthController {
     private authService = new AuthService();
@@ -29,7 +30,7 @@ export class AuthController {
                 refreshToken: tokens.refreshToken
             });
         } catch (error) {
-            this.handleError(error, res, "Registration failed");
+            handleError(error, res, "Registration failed");
         }
     };
 
@@ -48,7 +49,7 @@ export class AuthController {
                 refreshToken: tokens.refreshToken
             });
         } catch (error) {
-            this.handleError(error, res, "Login failed");
+            handleError(error, res, "Login failed");
         }
     };
 
@@ -74,7 +75,7 @@ export class AuthController {
                 refreshToken: result.refreshToken
             });
         } catch (error) {
-            this.handleError(error, res, "Token refresh failed");
+            handleError(error, res, "Token refresh failed");
         }
     };
 
@@ -89,7 +90,7 @@ export class AuthController {
                 message: "Logout successful"
             });
         } catch (error) {
-            this.handleError(error, res, "Logout failed");
+            handleError(error, res, "Logout failed");
         }
     };
 
@@ -109,26 +110,7 @@ export class AuthController {
 
             res.status(200).json(user);
         } catch (error) {
-            this.handleError(error, res, "Failed to get user");
+            handleError(error, res, "Failed to get user");
         }
     };
-
-    private handleError(
-        error: unknown,
-        res: Response,
-        fallbackMessage: string
-    ): void {
-        if (error instanceof AuthError) {
-            res.status(error.statusCode).json({
-                message: error.message
-            });
-            return;
-        }
-
-        console.error(error);
-
-        res.status(500).json({
-            message: fallbackMessage
-        });
-    }
 }

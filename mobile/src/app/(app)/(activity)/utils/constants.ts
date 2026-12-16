@@ -23,10 +23,3 @@ export const ACTIVITY_TYPES = [
 
 export type ActivityType = typeof ACTIVITY_TYPES[number]['value'];
 
-export interface GpsPoint {
-    id: number;
-    latitude: number;
-    longitude: number;
-    accuracy: number | null;
-    timestamp: string;
-}

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "table.activities",
+    "label": "Create table \"activities\"",
+    "summary": "Creates table \"activities\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "activities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"activities\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"activities\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"activities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"activities\"",
+        "sql": "CREATE TABLE \"public\".\"activities\" (\n  \"average_speed\" float8 DEFAULT 0 NOT NULL,\n  \"calories\" int4 DEFAULT 0 NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"distance\" float8 DEFAULT 0 NOT NULL,\n  \"duration\" int4 NOT NULL,\n  \"end_time\" timestamptz(3) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"start_time\" timestamptz(3) NOT NULL,\n  \"type\" text NOT NULL,\n  \"updated_at\" timestamptz(3) NOT NULL,\n  \"user_id\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"activities\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"activities\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"activities\""
+        }
+      }
+    ]
+  }
+]

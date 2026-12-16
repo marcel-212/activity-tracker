@@ -5,7 +5,7 @@ import type {
     LoginDto,
     RegisterDto,
     User
-} from '@/modules/auth/auth.types';
+} from '@/app/(auth)/auth.types';
 
 import { useAuthStore } from '@/zustand/auth.store';
 import { saveTokens, clearTokens, getRefreshToken } from '@/utils/token';

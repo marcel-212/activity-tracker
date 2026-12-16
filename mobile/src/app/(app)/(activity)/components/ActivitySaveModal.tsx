@@ -1,5 +1,4 @@
-
-import { Modal, View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
 
 import { useTheme } from '@/hooks/use-theme';
 import { spacing } from '@/theme/spacing';
@@ -51,11 +50,14 @@ export default function ActivitySaveModal({
 
     const styles = StyleSheet.create({
         overlay: {
-            flex: 1,
+            ...StyleSheet.absoluteFill,
+            zIndex: 100,
+            elevation: 100,
             backgroundColor: 'rgba(0,0,0,0.55)',
             justifyContent: 'center',
             alignItems: 'center',
             padding: spacing.lg,
+            paddingBottom: 70 + spacing.lg,
         },
         modal: {
             width: '100%',
@@ -151,70 +153,65 @@ export default function ActivitySaveModal({
     ];
 
     return (
-        <Modal
-            visible={visible}
-            transparent
-            animationType="fade"
-            onRequestClose={() => {}}
-        >
-            <View style={styles.overlay}>
-                <View style={styles.modal}>
-                    <Text style={styles.title}>Aktywność zakończona!</Text>
+        <>
+            {visible && (
+                <View style={styles.overlay}>
+                    <View style={styles.modal}>
+                        <Text style={styles.title}>Aktywność zakończona!</Text>
 
-                    <Text style={styles.description}>
-                        Oto podsumowanie Twojego treningu.
-                    </Text>
+                        <Text style={styles.description}>
+                            Oto podsumowanie Twojego treningu.
+                        </Text>
 
-                    <View style={styles.timeRow}>
-                        <View style={styles.timeItem}>
-                            <Text style={styles.label}>Rozpoczęcie</Text>
-                            <Text style={styles.timeValue}>
-                                {formatClock(startTime)}
-                            </Text>
-                        </View>
-
-                        <View style={styles.timeItem}>
-                            <Text style={styles.label}>Zakończenie</Text>
-                            <Text style={styles.timeValue}>
-                                {formatClock(endTime)}
-                            </Text>
-                        </View>
-                    </View>
-
-                    <View style={styles.statsGrid}>
-                        {stats.map((stat) => (
-                            <View key={stat.label} style={styles.statItem}>
-                                <Text style={styles.statLabel}>
-                                    {stat.label}
-                                </Text>
-                                <Text style={styles.statValue}>
-                                    {stat.value} {stat.unit}
+                        <View style={styles.timeRow}>
+                            <View style={styles.timeItem}>
+                                <Text style={styles.label}>Rozpoczęcie</Text>
+                                <Text style={styles.timeValue}>
+                                    {formatClock(startTime)}
                                 </Text>
                             </View>
-                        ))}
-                    </View>
 
-                    <Text style={styles.description}>
-                        Czy chcesz zachować tę aktywność?
-                    </Text>
+                            <View style={styles.timeItem}>
+                                <Text style={styles.label}>Zakończenie</Text>
+                                <Text style={styles.timeValue}>
+                                    {formatClock(endTime)}
+                                </Text>
+                            </View>
+                        </View>
 
-                    <View style={styles.buttons}>
-                        <Pressable
-                            style={[styles.button, styles.saveButton]}
-                            onPress={onSave}
-                        >
-                            <Text style={styles.saveText}>Zapisz</Text>
-                        </Pressable>
+                        <View style={styles.statsGrid}>
+                            {stats.map((stat) => (
+                                <View key={stat.label} style={styles.statItem}>
+                                    <Text style={styles.statLabel}>{stat.label}</Text>
+                                    <Text style={styles.statValue}>
+                                        {stat.value} {stat.unit}
+                                    </Text>
+                                </View>
+                            ))}
+                        </View>
 
-                        <Pressable
-                            style={[styles.button, styles.discardButton]}
-                            onPress={onDiscard}
-                        >
-                            <Text style={styles.discardText}>Nie zapisuj</Text>
-                        </Pressable>
+                        <Text style={styles.description}>
+                            Czy chcesz zachować tę aktywność?
+                        </Text>
+
+                        <View style={styles.buttons}>
+                            <Pressable
+                                style={[styles.button, styles.saveButton]}
+                                onPress={onSave}
+                            >
+                                <Text style={styles.saveText}>Zapisz</Text>
+                            </Pressable>
+
+                            <Pressable
+                                style={[styles.button, styles.discardButton]}
+                                onPress={onDiscard}
+                            >
+                                <Text style={styles.discardText}>Nie zapisuj</Text>
+                            </Pressable>
+                        </View>
                     </View>
                 </View>
-            </View>
-        </Modal>
+            )}
+        </>
     );
 }
