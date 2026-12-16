@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { User } from '../modules/auth/auth.types';
+import type { User } from '../app/(auth)/auth.types';
 
 interface AuthState {
     user: User | null;

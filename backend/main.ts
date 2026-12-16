@@ -4,6 +4,7 @@ import express from "express";
 import cors from 'cors';
 
 import authRouter from "./src/auth/auth.router.ts";
+import activityRouter from './src/activity/activity.router.ts';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +30,7 @@ app.use(express.urlencoded({ extended: true }));
 
 //routes
 app.use("/auth", authRouter);
+app.use('/activity', activityRouter);
 
 //test route
 app.get("/health", (_req, res) => {

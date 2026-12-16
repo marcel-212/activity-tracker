@@ -2,9 +2,11 @@ import { Redirect, Stack, useSegments } from 'expo-router';
 import { Provider } from 'react-redux';
 
 import { store } from '../api/store';
-import { AuthInitializer } from '@/modules/auth/AuthInitializer';
+import { AuthInitializer } from '@/app/(auth)/AuthInitializer';
 import { useAuthStore } from '../zustand/auth.store';
 import ToastProvider from '@/components/ToastProvider';
+
+import '@/tasks/location-task';
 
 function NavigationGuard() {
     const segments = useSegments();

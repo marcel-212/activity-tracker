@@ -18,6 +18,7 @@ export const Colors = {
         // UI
         border: '#DCE7EB',
         danger: '#C77F83',
+        warning: '#D6A34A',
         success: '#7FA99B',
         white: '#FFFFFF',
     },
@@ -41,6 +42,7 @@ export const Colors = {
         // UI
         border: '#3B535E',
         danger: '#E39A9E',
+        warning: '#D6A34A',
         success: '#91C5B1',
         white: '#FFFFFF',
     },

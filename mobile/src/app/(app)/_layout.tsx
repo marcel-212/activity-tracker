@@ -10,7 +10,7 @@ export default function AppLayout() {
     return (
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
             {/*<AnimatedSplashOverlay />*/}
-            <AppTabs />
+            <AppTabs/>
         </ThemeProvider>
     );
 }
