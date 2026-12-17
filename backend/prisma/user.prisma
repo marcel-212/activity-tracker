@@ -1,11 +1,16 @@
 // use prisma-8
 
-model User{
+model User {
     ID Int @id @default(autoincrement())
-    Login String @unique 
+    Login String @unique
+    Email String @unique
     Password String
-    FirstName String
-    LastName String
+
+    Weight Float?
+    Height Int?
+    Gender String?
+    Age Int?
+
     CreatedAt DateTime @default(now())
     UpdatedAt DateTime @default(now())
 

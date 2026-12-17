@@ -1,7 +1,7 @@
 
-import type { GpsPoint } from './constants';
+import { useAuthStore } from '@/zustand/auth.store';
+import type { GpsPoint } from './types';
 
-const USER_WEIGHT = 90;
 
 export function calculateActivityStats(
     points: GpsPoint[],
@@ -10,6 +10,8 @@ export function calculateActivityStats(
 ) {
     let distance = 0;
     let previousValidPoint: GpsPoint | null = null;
+
+    const weight = useAuthStore.getState().user?.weight ?? 80;
 
     for (const point of points) {
         if (point.accuracy === null || point.accuracy > 20) continue;
@@ -55,7 +57,7 @@ export function calculateActivityStats(
     };
 
     const calories =
-        distance * USER_WEIGHT *
+        distance * weight *
         ((caloriesPerKm[activityType] ?? 55) / 90);
 
     return { distance, averageSpeed, calories };

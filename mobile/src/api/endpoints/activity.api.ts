@@ -1,4 +1,4 @@
-import { Activity, CreateActivityDto } from '@/app/(app)/(activity)/utils/types';
+import { Activity, CreateActivityDto } from '@/utils/activity/types';
 import { baseApi } from '../api';
 
 export const activityApi = baseApi.injectEndpoints({

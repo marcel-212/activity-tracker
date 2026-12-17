@@ -1,8 +1,10 @@
 export interface User {
     id: number;
     login: string;
-    firstName: string;
-    lastName: string;
+    height: number,
+    weight: number,
+    age: number,
+    gender:  'male' | 'female' | 'other';
     createdAt: string;
 }
 
@@ -13,9 +15,8 @@ export interface LoginDto {
 
 export interface RegisterDto {
     login: string;
+    email: string;
     password: string;
-    firstName: string;
-    lastName: string;
 }
 
 export interface AuthResponse {

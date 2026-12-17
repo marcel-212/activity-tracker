@@ -5,7 +5,7 @@ import WebView from 'react-native-webview';
 import * as Location from 'expo-location';
 
 import { useTheme } from '@/hooks/use-theme';
-import { GpsPoint } from '../utils/types';
+import { GpsPoint } from '../../utils/activity/types';
 
 interface Props {
     points: GpsPoint[];

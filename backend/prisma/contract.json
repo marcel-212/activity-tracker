@@ -23,21 +23,21 @@
         "models": {
           "Activity": {
             "fields": {
-              "averageSpeed": {
+              "AverageSpeed": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/float8@1",
                   "kind": "scalar"
                 }
               },
-              "calories": {
+              "Calories": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "createdAt": {
+              "CreatedAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -47,21 +47,21 @@
                   }
                 }
               },
-              "distance": {
+              "Distance": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/float8@1",
                   "kind": "scalar"
                 }
               },
-              "duration": {
+              "Duration": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "endTime": {
+              "EndTime": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -71,14 +71,14 @@
                   }
                 }
               },
-              "id": {
+              "Id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "startTime": {
+              "StartTime": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -88,14 +88,14 @@
                   }
                 }
               },
-              "type": {
+              "Type": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "updatedAt": {
+              "UpdatedAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
@@ -105,7 +105,7 @@
                   }
                 }
               },
-              "userId": {
+              "UserId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -116,37 +116,37 @@
             "relations": {},
             "storage": {
               "fields": {
-                "averageSpeed": {
+                "AverageSpeed": {
                   "column": "average_speed"
                 },
-                "calories": {
-                  "column": "calories"
+                "Calories": {
+                  "column": "Calories"
                 },
-                "createdAt": {
+                "CreatedAt": {
                   "column": "created_at"
                 },
-                "distance": {
-                  "column": "distance"
+                "Distance": {
+                  "column": "Distance"
                 },
-                "duration": {
-                  "column": "duration"
+                "Duration": {
+                  "column": "Duration"
                 },
-                "endTime": {
+                "EndTime": {
                   "column": "end_time"
                 },
-                "id": {
-                  "column": "id"
+                "Id": {
+                  "column": "Id"
                 },
-                "startTime": {
+                "StartTime": {
                   "column": "start_time"
                 },
-                "type": {
-                  "column": "type"
+                "Type": {
+                  "column": "Type"
                 },
-                "updatedAt": {
+                "UpdatedAt": {
                   "column": "updated_at"
                 },
-                "userId": {
+                "UserId": {
                   "column": "user_id"
                 }
               },
@@ -253,6 +253,13 @@
           },
           "User": {
             "fields": {
+              "Age": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "CreatedAt": {
                 "nullable": false,
                 "type": {
@@ -263,10 +270,24 @@
                   }
                 }
               },
-              "FirstName": {
+              "Email": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "Gender": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "Height": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -274,13 +295,6 @@
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "LastName": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -307,6 +321,13 @@
                     "precision": 3
                   }
                 }
+              },
+              "Weight": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -328,17 +349,23 @@
             },
             "storage": {
               "fields": {
+                "Age": {
+                  "column": "Age"
+                },
                 "CreatedAt": {
                   "column": "CreatedAt"
                 },
-                "FirstName": {
-                  "column": "FirstName"
+                "Email": {
+                  "column": "Email"
+                },
+                "Gender": {
+                  "column": "Gender"
+                },
+                "Height": {
+                  "column": "Height"
                 },
                 "ID": {
                   "column": "ID"
-                },
-                "LastName": {
-                  "column": "LastName"
                 },
                 "Login": {
                   "column": "Login"
@@ -348,6 +375,9 @@
                 },
                 "UpdatedAt": {
                   "column": "UpdatedAt"
+                },
+                "Weight": {
+                  "column": "Weight"
                 }
               },
               "namespaceId": "public",
@@ -460,6 +490,11 @@
             },
             "User": {
               "columns": {
+                "Age": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
                 "CreatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -472,10 +507,20 @@
                     "precision": 3
                   }
                 },
-                "FirstName": {
+                "Email": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "Gender": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "Height": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
                 },
                 "ID": {
                   "codecId": "pg/int4@1",
@@ -484,11 +529,6 @@
                     "expression": "autoincrement()",
                     "kind": "function"
                   },
-                  "nullable": false
-                },
-                "LastName": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "Login": {
@@ -512,6 +552,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "Weight": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": true
                 }
               },
               "foreignKeys": [],
@@ -526,12 +571,26 @@
                   "columns": [
                     "Login"
                   ]
+                },
+                {
+                  "columns": [
+                    "Email"
+                  ]
                 }
               ]
             },
             "activities": {
               "columns": {
-                "average_speed": {
+                "Calories": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
+                "Distance": {
                   "codecId": "pg/float8@1",
                   "dataType": "pg/float8",
                   "default": {
@@ -540,9 +599,28 @@
                   },
                   "nullable": false
                 },
-                "calories": {
+                "Duration": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "Id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "Type": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "average_speed": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
                   "default": {
                     "kind": "literal",
                     "value": 0
@@ -561,20 +639,6 @@
                     "precision": 3
                   }
                 },
-                "distance": {
-                  "codecId": "pg/float8@1",
-                  "dataType": "pg/float8",
-                  "default": {
-                    "kind": "literal",
-                    "value": 0
-                  },
-                  "nullable": false
-                },
-                "duration": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
                 "end_time": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -583,15 +647,6 @@
                     "precision": 3
                   }
                 },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
                 "start_time": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -599,11 +654,6 @@
                   "typeParams": {
                     "precision": 3
                   }
-                },
-                "type": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
                 },
                 "updated_at": {
                   "codecId": "pg/timestamptz-date@1",
@@ -623,7 +673,7 @@
               "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "id"
+                  "Id"
                 ]
               },
               "uniques": []
@@ -634,7 +684,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d937a19e9d249c57626ce68d23e0158d4457d5d74599f9b7710d7eff136f57a7"
+    "storageHash": "1da37f74148d24d4827289efd761310783565c56d351c086b86935a483d50515"
   },
   "execution": {
     "executionHash": "129b88364357a7cd09d37c20a9eec115269a4b0fac96d7954d15461aabcdc4e3",

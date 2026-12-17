@@ -6,8 +6,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';
 import { typography } from '@/theme/typography';
-import type { GpsPoint } from '../utils/types';
-import { calculateActivityStats } from '../utils/calculateActivityStats';
+import type { GpsPoint } from '../../utils/activity/types';
+import { calculateActivityStats } from '../../utils/activity/calculateActivityStats';
 
 interface Props {
     points: GpsPoint[];

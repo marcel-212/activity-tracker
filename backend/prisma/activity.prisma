@@ -1,17 +1,17 @@
 //use prisma-8
 model Activity {
-    id Int @id @default(autoincrement())
-    userId Int @map("user_id")
-    type String
-    startTime DateTime @map("start_time")
-    endTime DateTime @map("end_time")
-    duration Int
-    distance Float @default(0)
-    averageSpeed Float @default(0) @map("average_speed")
-    calories Int @default(0)
+    Id Int @id @default(autoincrement())
+    UserId Int @map("user_id")
+    Type String
+    StartTime DateTime @map("start_time")
+    EndTime DateTime @map("end_time")
+    Duration Int
+    Distance Float @default(0)
+    AverageSpeed Float @default(0) @map("average_speed")
+    Calories Int @default(0)
 
-    createdAt DateTime @default(now()) @map("created_at")
-    updatedAt DateTime @onUpdate(now()) @map("updated_at")
+    CreatedAt DateTime @default(now()) @map("created_at")
+    UpdatedAt DateTime @onUpdate(now()) @map("updated_at")
 
     @@map("activities")
 }

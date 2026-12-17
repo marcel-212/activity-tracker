@@ -1,0 +1,342 @@
+[
+  {
+    "id": "dropColumn.User.FirstName",
+    "label": "Drop column \"FirstName\" from \"User\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "FirstName",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"FirstName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "FirstName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"FirstName\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"FirstName\"",
+        "sql": "ALTER TABLE \"public\".\"User\" DROP COLUMN \"FirstName\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"FirstName\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "FirstName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"FirstName\" on \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.User.LastName",
+    "label": "Drop column \"LastName\" from \"User\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "LastName",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"LastName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "LastName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"LastName\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"LastName\"",
+        "sql": "ALTER TABLE \"public\".\"User\" DROP COLUMN \"LastName\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"LastName\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "LastName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"LastName\" on \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Age",
+    "label": "Add column \"Age\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Age",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Age\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Age"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Age\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Age\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Age\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Age\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Age"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Age\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Age\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Age",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Gender",
+    "label": "Add column \"Gender\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Gender",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Gender\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Gender"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Gender\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Gender\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Gender\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Gender\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Gender"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Gender\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Gender\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Gender",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Height",
+    "label": "Add column \"Height\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Height",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Height\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Height"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Height\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Height\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Height\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Height\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Height"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Height\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Height\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Height",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Weight",
+    "label": "Add column \"Weight\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Weight",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Weight\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Weight"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Weight\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Weight\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Weight\" float8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Weight\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Weight"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Weight\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Weight\" has type \"double precision\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Weight",
+          "double precision"
+        ]
+      }
+    ]
+  }
+]

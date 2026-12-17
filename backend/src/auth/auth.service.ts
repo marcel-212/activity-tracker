@@ -7,24 +7,34 @@ import { generateAccessToken, generateRefreshToken, verifyRefreshToken, hashRefr
 
 import type { LoginDto } from "./dto/login.dto.js";
 import type { RegisterDto } from "./dto/register.dto.js";
+import { or } from "@prisma/orm-postgres/orm-client";
 
 export class AuthService {
     async register(data: RegisterDto) {
         const existingUser = await db.orm.public.User
-            .where({ Login: data.login })
+            .where((user) =>
+                or(
+                    user.Login.eq(data.login),
+                    user.Email.eq(data.email)
+                )
+            )
             .first();
 
+
         if (existingUser) {
-            throw new AuthError("Login already exists", 409);
+            if (existingUser.Login === data.login) {
+                throw new AuthError("Login jest już zajęty", 409);
+            }
+
+            throw new AuthError("Ten adres e-mail jest już zajęty", 409);
         }
 
         const hashedPassword = await bcrypt.hash(data.password, 12);
 
         const user = await db.orm.public.User.create({
             Login: data.login,
-            Password: hashedPassword,
-            FirstName: data.firstName,
-            LastName: data.lastName
+            Email: data.email,
+            Password: hashedPassword
         });
 
         return {
@@ -162,8 +172,11 @@ export class AuthService {
             return {
                 id: user.ID,
                 login: user.Login,
-                firstName: user.FirstName,
-                lastName: user.LastName,
+                email: user.Email,
+                weight: user.Weight,
+                height: user.Height,
+                age: user.Age,
+                gender: user.Gender,
                 createdAt: user.CreatedAt
             };
         }

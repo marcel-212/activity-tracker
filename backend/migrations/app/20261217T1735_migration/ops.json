@@ -1,0 +1,853 @@
+[
+  {
+    "id": "renameColumn.activities.calories",
+    "label": "Rename column \"activities\".\"calories\" to \"Calories\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Calories",
+        "table": "activities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"calories\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "calories"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"calories\" on \"activities\""
+        }
+      },
+      {
+        "description": "ensure column \"Calories\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Calories"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Calories\" on \"activities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"calories\" to \"Calories\"",
+        "sql": "ALTER TABLE \"public\".\"activities\" RENAME COLUMN \"calories\" TO \"Calories\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Calories\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Calories"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Calories\" on \"activities\""
+        }
+      },
+      {
+        "description": "verify column \"calories\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "calories"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"calories\" on \"activities\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.activities.distance",
+    "label": "Rename column \"activities\".\"distance\" to \"Distance\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Distance",
+        "table": "activities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"distance\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "distance"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"distance\" on \"activities\""
+        }
+      },
+      {
+        "description": "ensure column \"Distance\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Distance"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Distance\" on \"activities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"distance\" to \"Distance\"",
+        "sql": "ALTER TABLE \"public\".\"activities\" RENAME COLUMN \"distance\" TO \"Distance\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Distance\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Distance"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Distance\" on \"activities\""
+        }
+      },
+      {
+        "description": "verify column \"distance\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "distance"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"distance\" on \"activities\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.activities.duration",
+    "label": "Rename column \"activities\".\"duration\" to \"Duration\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Duration",
+        "table": "activities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"duration\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "duration"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"duration\" on \"activities\""
+        }
+      },
+      {
+        "description": "ensure column \"Duration\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Duration"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Duration\" on \"activities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"duration\" to \"Duration\"",
+        "sql": "ALTER TABLE \"public\".\"activities\" RENAME COLUMN \"duration\" TO \"Duration\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Duration\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Duration"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Duration\" on \"activities\""
+        }
+      },
+      {
+        "description": "verify column \"duration\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "duration"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"duration\" on \"activities\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.activities.id",
+    "label": "Rename column \"activities\".\"id\" to \"Id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Id",
+        "table": "activities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"activities\""
+        }
+      },
+      {
+        "description": "ensure column \"Id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Id\" on \"activities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"id\" to \"Id\"",
+        "sql": "ALTER TABLE \"public\".\"activities\" RENAME COLUMN \"id\" TO \"Id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Id\" on \"activities\""
+        }
+      },
+      {
+        "description": "verify column \"id\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"id\" on \"activities\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.activities.type",
+    "label": "Rename column \"activities\".\"type\" to \"Type\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Type",
+        "table": "activities"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"type\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "type"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"type\" on \"activities\""
+        }
+      },
+      {
+        "description": "ensure column \"Type\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Type"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Type\" on \"activities\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"type\" to \"Type\"",
+        "sql": "ALTER TABLE \"public\".\"activities\" RENAME COLUMN \"type\" TO \"Type\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Type\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "Type"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Type\" on \"activities\""
+        }
+      },
+      {
+        "description": "verify column \"type\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "activities",
+          "type"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"type\" on \"activities\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.User.FirstName",
+    "label": "Drop column \"FirstName\" from \"User\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "FirstName",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"FirstName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "FirstName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"FirstName\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"FirstName\"",
+        "sql": "ALTER TABLE \"public\".\"User\" DROP COLUMN \"FirstName\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"FirstName\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "FirstName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"FirstName\" on \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.User.LastName",
+    "label": "Drop column \"LastName\" from \"User\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "LastName",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"LastName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "LastName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"LastName\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"LastName\"",
+        "sql": "ALTER TABLE \"public\".\"User\" DROP COLUMN \"LastName\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"LastName\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "LastName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"LastName\" on \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Age",
+    "label": "Add column \"Age\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Age",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Age\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Age"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Age\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Age\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Age\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Age\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Age"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Age\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Age\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Age",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Gender",
+    "label": "Add column \"Gender\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Gender",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Gender\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Gender"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Gender\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Gender\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Gender\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Gender\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Gender"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Gender\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Gender\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Gender",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Height",
+    "label": "Add column \"Height\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Height",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Height\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Height"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Height\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Height\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Height\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Height\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Height"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Height\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Height\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Height",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.Weight",
+    "label": "Add column \"Weight\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Weight",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Weight\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Weight"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Weight\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Weight\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Weight\" float8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Weight\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Weight"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Weight\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Weight\" has type \"double precision\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Weight",
+          "double precision"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.User.Email",
+    "label": "Add column Email to User",
+    "summary": "Adds column Email to table User",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "Email",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"Email\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Email"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"Email\" on \"User\""
+        }
+      },
+      {
+        "description": "ensure table \"User\" is empty before adding NOT NULL column without default",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"User\" LIMIT 1) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "User",
+            "column": "Email",
+            "reason": "newField"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"Email\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"Email\" text NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"Email\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Email"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"Email\" on \"User\""
+        }
+      },
+      {
+        "description": "verify column \"Email\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Email",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"Email\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "Email",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.User.User_Email_key",
+    "label": "Add unique constraint on \"User\" (Email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "User_Email_key",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"User_Email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "User_Email_key",
+          "public",
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"User_Email_key\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"User_Email_key\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD CONSTRAINT \"User_Email_key\" UNIQUE (\"Email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"User_Email_key\" exists on (Email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "User_Email_key",
+          "public",
+          "\"public\".\"User\"",
+          "u",
+          "[\"Email\"]"
+        ]
+      }
+    ]
+  }
+]

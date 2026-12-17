@@ -59,19 +59,9 @@ export default function AppTabs() {
             />
 
             <Tabs.Screen
-                name="history"
+                name="(profile)"
                 options={{
-                    title: 'Historia',
-                    tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="time-outline" size={size} color={String(color ?? colors.textSecondary)} />
-                    ),
-                }}
-            />
-
-            <Tabs.Screen
-                name="account"
-                options={{
-                    title: 'Konto',
+                    title: 'Profil',
                     tabBarIcon: ({ color, size }) => (
                         <Ionicons name="person-outline" size={size} color={String(color ?? colors.textSecondary)} />
                     ),

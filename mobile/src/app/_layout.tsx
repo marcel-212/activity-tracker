@@ -2,9 +2,9 @@ import { Redirect, Stack, useSegments } from 'expo-router';
 import { Provider } from 'react-redux';
 
 import { store } from '../api/store';
-import { AuthInitializer } from '@/app/(auth)/AuthInitializer';
+import { AuthInitializer } from '@/utils/auth/AuthInitializer';
 import { useAuthStore } from '../zustand/auth.store';
-import ToastProvider from '@/components/ToastProvider';
+import ToastProvider from '@/components/misc/ToastProvider';
 
 import '@/tasks/location-task';
 

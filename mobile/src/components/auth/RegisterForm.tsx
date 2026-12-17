@@ -18,8 +18,8 @@ import { useTheme } from '@/hooks/use-theme';
 export default function RegisterForm() {
     const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
-    const [firstName, setFirstName] = useState('');
-    const [lastName, setLastName] = useState('');
+    const [email, setEmail] = useState('');
+    const [passwordRe, setPasswordRe] = useState('');
     const [focusedInput, setFocusedInput] = useState<string | null>(null);
     const [hovered, setHovered] = useState(false);
 
@@ -36,27 +36,26 @@ export default function RegisterForm() {
             return;
         }
 
+        if (!email) {
+            useToastStore.getState().addToast('Wprowadź Email', 'error');
+            return;
+        }
+
         if (!password) {
             useToastStore.getState().addToast('Wprowadź hasło', 'error');
             return;
         }
 
-        if (!firstName.trim()) {
-            useToastStore.getState().addToast('Wprowadź imię', 'error');
-            return;
-        }
-
-        if (!lastName.trim()) {
-            useToastStore.getState().addToast('Wprowadź nazwisko', 'error');
+        if (password !== passwordRe) {
+            useToastStore.getState().addToast('Hasła muszą się zgadzać');
             return;
         }
 
         try {
             await register({
                 login,
-                password,
-                firstName,
-                lastName,
+                email,
+                password
             }).unwrap();
 
             useToastStore.getState().addToast('Konto utworzone', 'success');
@@ -71,9 +70,9 @@ export default function RegisterForm() {
     const disabled =
         isLoading ||
         !login.trim() ||
+        !email.trim() || 
         !password ||
-        !firstName.trim() ||
-        !lastName.trim();
+        !passwordRe
 
     const inputStyle = (name: string) => [
         styles.input,
@@ -97,6 +96,18 @@ export default function RegisterForm() {
                 onBlur={() => setFocusedInput(null)}
                 style={inputStyle('login')}
             />
+            
+            <TextInput
+                placeholder="Email"
+                placeholderTextColor={colors.textSecondary}
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                editable={!isLoading}
+                onFocus={() => setFocusedInput('email')}
+                onBlur={() => setFocusedInput(null)}
+                style={inputStyle('email')}
+            />
 
             <TextInput
                 placeholder="Hasło"
@@ -111,25 +122,15 @@ export default function RegisterForm() {
             />
 
             <TextInput
-                placeholder="Imię"
+                placeholder="Hasło - powtórzenie"
                 placeholderTextColor={colors.textSecondary}
-                value={firstName}
-                onChangeText={setFirstName}
+                value={passwordRe}
+                onChangeText={setPasswordRe}
+                secureTextEntry
                 editable={!isLoading}
-                onFocus={() => setFocusedInput('firstName')}
+                onFocus={() => setFocusedInput('passwordRe')}
                 onBlur={() => setFocusedInput(null)}
-                style={inputStyle('firstName')}
-            />
-
-            <TextInput
-                placeholder="Nazwisko"
-                placeholderTextColor={colors.textSecondary}
-                value={lastName}
-                onChangeText={setLastName}
-                editable={!isLoading}
-                onFocus={() => setFocusedInput('lastName')}
-                onBlur={() => setFocusedInput(null)}
-                style={inputStyle('lastName')}
+                style={inputStyle('passwordRe')}
             />
 
             <Pressable

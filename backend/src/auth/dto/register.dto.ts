@@ -4,6 +4,7 @@ import {
     IsNotEmpty,
     MinLength,
     MaxLength,
+    IsEmail,
 } from "class-validator";
 
 export class RegisterDto {
@@ -13,19 +14,13 @@ export class RegisterDto {
     @MaxLength(30, { message: "Login nie może przekraczać 30 znaków" })
     login!: string;
 
+    @IsNotEmpty({ message: 'Email jest wymagany' })
+    @IsEmail({}, {  message: 'Błędny format Email' })
+    email!: string;
+
     @IsString({ message: "Hasło musi być tekstem" })
     @IsNotEmpty({ message: "Hasło jest wymagane" })
     @MinLength(8, { message: "Hasło musi mieć co najmniej 8 znaków" })
     @MaxLength(72, { message: "Hasło nie może przekraczać 72 znaków" })
     password!: string;
-
-    @IsString({ message: "Imię musi być tekstem" })
-    @IsNotEmpty({ message: "Imię jest wymagane" })
-    @MaxLength(50, { message: "Imię nie może przekraczać 50 znaków" })
-    firstName!: string;
-
-    @IsString({ message: "Nazwisko musi być tekstem" })
-    @IsNotEmpty({ message: "Nazwisko jest wymagane" })
-    @MaxLength(50, { message: "Nazwisko nie może przekraczać 50 znaków" })
-    lastName!: string;
 }

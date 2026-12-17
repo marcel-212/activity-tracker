@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'d937a19e9d249c57626ce68d23e0158d4457d5d74599f9b7710d7eff136f57a7'>;
+  StorageHashBase<'1da37f74148d24d4827289efd761310783565c56d351c086b86935a483d50515'>;
 export type ExecutionHash =
   ExecutionHashBase<'129b88364357a7cd09d37c20a9eec115269a4b0fac96d7954d15461aabcdc4e3'>;
 export type ProfileHash =
@@ -305,17 +305,17 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 
 export namespace Models {
   export type public_Activity = {
-    averageSpeed: FieldOutputTypes['public']['Activity']['averageSpeed'];
-    calories: FieldOutputTypes['public']['Activity']['calories'];
-    createdAt: FieldOutputTypes['public']['Activity']['createdAt'];
-    distance: FieldOutputTypes['public']['Activity']['distance'];
-    duration: FieldOutputTypes['public']['Activity']['duration'];
-    endTime: FieldOutputTypes['public']['Activity']['endTime'];
-    id: FieldOutputTypes['public']['Activity']['id'];
-    startTime: FieldOutputTypes['public']['Activity']['startTime'];
-    type: FieldOutputTypes['public']['Activity']['type'];
-    updatedAt: FieldOutputTypes['public']['Activity']['updatedAt'];
-    userId: FieldOutputTypes['public']['Activity']['userId'];
+    AverageSpeed: FieldOutputTypes['public']['Activity']['AverageSpeed'];
+    Calories: FieldOutputTypes['public']['Activity']['Calories'];
+    CreatedAt: FieldOutputTypes['public']['Activity']['CreatedAt'];
+    Distance: FieldOutputTypes['public']['Activity']['Distance'];
+    Duration: FieldOutputTypes['public']['Activity']['Duration'];
+    EndTime: FieldOutputTypes['public']['Activity']['EndTime'];
+    Id: FieldOutputTypes['public']['Activity']['Id'];
+    StartTime: FieldOutputTypes['public']['Activity']['StartTime'];
+    Type: FieldOutputTypes['public']['Activity']['Type'];
+    UpdatedAt: FieldOutputTypes['public']['Activity']['UpdatedAt'];
+    UserId: FieldOutputTypes['public']['Activity']['UserId'];
     readonly [RelationKeys]?: never;
   };
   export type public_RefreshToken = {
@@ -329,13 +329,16 @@ export namespace Models {
     readonly [RelationKeys]?: 'User';
   };
   export type public_User = {
+    Age: FieldOutputTypes['public']['User']['Age'];
     CreatedAt: FieldOutputTypes['public']['User']['CreatedAt'];
-    FirstName: FieldOutputTypes['public']['User']['FirstName'];
+    Email: FieldOutputTypes['public']['User']['Email'];
+    Gender: FieldOutputTypes['public']['User']['Gender'];
+    Height: FieldOutputTypes['public']['User']['Height'];
     ID: FieldOutputTypes['public']['User']['ID'];
-    LastName: FieldOutputTypes['public']['User']['LastName'];
     Login: FieldOutputTypes['public']['User']['Login'];
     Password: FieldOutputTypes['public']['User']['Password'];
     UpdatedAt: FieldOutputTypes['public']['User']['UpdatedAt'];
+    Weight: FieldOutputTypes['public']['User']['Weight'];
     RefreshTokens: public_RefreshToken[];
     readonly [RelationKeys]?: 'RefreshTokens';
   };
@@ -441,6 +444,12 @@ type ContractBase = Omit<
             };
             readonly User: {
               columns: {
+                readonly Age: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly CreatedAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -449,10 +458,22 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly FirstName: {
+                readonly Email: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly Gender: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly Height: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly ID: {
@@ -463,12 +484,6 @@ type ContractBase = Omit<
                     readonly kind: 'function';
                     readonly expression: 'autoincrement()';
                   };
-                  readonly many: false;
-                };
-                readonly LastName: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly Login: {
@@ -491,15 +506,34 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
+                readonly Weight: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['ID'] };
-              uniques: readonly [{ readonly columns: readonly ['Login'] }];
+              uniques: readonly [
+                { readonly columns: readonly ['Login'] },
+                { readonly columns: readonly ['Email'] },
+              ];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
             readonly activities: {
               columns: {
-                readonly average_speed: {
+                readonly Calories: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                  readonly many: false;
+                };
+                readonly Distance: {
                   readonly dataType: 'pg/float8';
                   readonly codecId: 'pg/float8@1';
                   readonly nullable: false;
@@ -509,13 +543,35 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
-                readonly calories: {
+                readonly Duration: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly Id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
                   readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly Type: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly average_speed: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly default: {
                     readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                    readonly value: DefaultLiteralValue<'pg/float8@1', 0>;
                   };
                   readonly many: false;
                 };
@@ -527,22 +583,6 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly distance: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/float8@1', 0>;
-                  };
-                  readonly many: false;
-                };
-                readonly duration: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
                 readonly end_time: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -550,27 +590,11 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
                 readonly start_time: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
                   readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly type: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly updated_at: {
@@ -587,7 +611,7 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id'] };
+              primaryKey: { readonly columns: readonly ['Id'] };
               uniques: readonly [];
               indexes: readonly [];
               foreignKeys: readonly [];
@@ -616,15 +640,15 @@ type ContractBase = Omit<
         readonly models: {
           readonly Activity: {
             readonly fields: {
-              readonly averageSpeed: {
+              readonly AverageSpeed: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
-              readonly calories: {
+              readonly Calories: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly createdAt: {
+              readonly CreatedAt: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -632,15 +656,15 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly distance: {
+              readonly Distance: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
-              readonly duration: {
+              readonly Duration: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly endTime: {
+              readonly EndTime: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -648,11 +672,11 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly id: {
+              readonly Id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly startTime: {
+              readonly StartTime: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -660,11 +684,11 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly type: {
+              readonly Type: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly updatedAt: {
+              readonly UpdatedAt: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -672,7 +696,7 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly userId: {
+              readonly UserId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -682,17 +706,17 @@ type ContractBase = Omit<
               readonly table: 'activities';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly averageSpeed: { readonly column: 'average_speed' };
-                readonly calories: { readonly column: 'calories' };
-                readonly createdAt: { readonly column: 'created_at' };
-                readonly distance: { readonly column: 'distance' };
-                readonly duration: { readonly column: 'duration' };
-                readonly endTime: { readonly column: 'end_time' };
-                readonly id: { readonly column: 'id' };
-                readonly startTime: { readonly column: 'start_time' };
-                readonly type: { readonly column: 'type' };
-                readonly updatedAt: { readonly column: 'updated_at' };
-                readonly userId: { readonly column: 'user_id' };
+                readonly AverageSpeed: { readonly column: 'average_speed' };
+                readonly Calories: { readonly column: 'Calories' };
+                readonly CreatedAt: { readonly column: 'created_at' };
+                readonly Distance: { readonly column: 'Distance' };
+                readonly Duration: { readonly column: 'Duration' };
+                readonly EndTime: { readonly column: 'end_time' };
+                readonly Id: { readonly column: 'Id' };
+                readonly StartTime: { readonly column: 'start_time' };
+                readonly Type: { readonly column: 'Type' };
+                readonly UpdatedAt: { readonly column: 'updated_at' };
+                readonly UserId: { readonly column: 'user_id' };
               };
             };
           };
@@ -761,6 +785,10 @@ type ContractBase = Omit<
           };
           readonly User: {
             readonly fields: {
+              readonly Age: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly CreatedAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -769,17 +797,21 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly FirstName: {
+              readonly Email: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly Gender: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly Height: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly ID: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly LastName: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly Login: {
                 readonly nullable: false;
@@ -796,6 +828,10 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
+              };
+              readonly Weight: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
             };
             readonly relations: {
@@ -815,13 +851,16 @@ type ContractBase = Omit<
               readonly table: 'User';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly Age: { readonly column: 'Age' };
                 readonly CreatedAt: { readonly column: 'CreatedAt' };
-                readonly FirstName: { readonly column: 'FirstName' };
+                readonly Email: { readonly column: 'Email' };
+                readonly Gender: { readonly column: 'Gender' };
+                readonly Height: { readonly column: 'Height' };
                 readonly ID: { readonly column: 'ID' };
-                readonly LastName: { readonly column: 'LastName' };
                 readonly Login: { readonly column: 'Login' };
                 readonly Password: { readonly column: 'Password' };
                 readonly UpdatedAt: { readonly column: 'UpdatedAt' };
+                readonly Weight: { readonly column: 'Weight' };
               };
             };
           };

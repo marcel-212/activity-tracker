@@ -4,7 +4,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';
 import { typography } from '@/theme/typography';
-import { GpsPoint } from '../utils/types';
+import { GpsPoint } from '../../utils/activity/types';
 
 
 interface Props {

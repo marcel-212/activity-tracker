@@ -5,15 +5,15 @@ import * as Location from 'expo-location';
 import { LOCATION_TASK_NAME } from '@/tasks/location-task';
 import { useCreateActivityMutation } from '@/api/endpoints/activity.api';
 
-import ActivityTypeSelector from './components/ActivityTypeSelector';
-import ActivityControls from './components/ActivityControls';
-import { GpsPoint} from './utils/types';
-import ViewContainer from '@/components/ViewContainer';
-import ActivityStats from './components/ActivityStats';
-import ActivitySaveModal from './components/ActivitySaveModal';
-import { ActivityType } from './utils/constants';
+import ActivityTypeSelector from '../../../components/activity/ActivityTypeSelector';
+import ActivityControls from '../../../components/activity/ActivityControls';
+import { GpsPoint} from '../../../utils/activity/types';
+import ViewContainer from '@/components/misc/ViewContainer';
+import ActivityStats from '../../../components/activity/ActivityStats';
+import ActivitySaveModal from '../../../components/activity/ActivitySaveModal';
+import { ActivityType } from '../../../utils/activity/constants';
 
-import { calculateActivityStats } from './utils/calculateActivityStats';
+import { calculateActivityStats } from '../../../utils/activity/calculateActivityStats';
 
 import {
     initializeDatabase,
@@ -29,7 +29,7 @@ import {
     saveActivity,
     discardActivity,
 } from '@/utils/database';
-import ActivityMap from './components/ActivityMap';
+import ActivityMap from '../../../components/activity/ActivityMap';
 import { useToastStore } from '@/zustand/toast.store';
 
 export default function ActivityScreen() {

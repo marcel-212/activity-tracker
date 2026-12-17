@@ -10,8 +10,8 @@ import {
     Platform,
 } from 'react-native';
 
-import LoginForm from './LoginForm';
-import RegisterForm from './RegisterForm';
+import LoginForm from '../../components/auth/LoginForm';
+import RegisterForm from '../../components/auth/RegisterForm';
 
 import { spacing } from '@/theme/spacing';
 import { radius } from '@/theme/radius';
